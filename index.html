@@ -100,7 +100,7 @@ header.top{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:
 .btn svg,.icon svg{width:19px;height:19px;flex:none}
 .icon{width:42px;height:42px;display:inline-grid;place-items:center;border-radius:99px;border:0;background:transparent;color:var(--mute);cursor:pointer;flex:none}
 kbd{font:11px Inter,sans-serif;padding:1px 5px;border-radius:5px;background:rgb(255 255 255/.25)}@media(hover:none){kbd{display:none}}
-input[type=text],input[type=search],select,textarea{width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:16px;box-shadow:inset 0 1px 2px rgb(60 40 20/.03)}
+input[type=text],input[type=search],input[type=url],input[type=password],select,textarea{width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:16px;box-shadow:inset 0 1px 2px rgb(60 40 20/.03)}
 textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 15%,transparent)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .card{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:22px;box-shadow:var(--sh)}
@@ -520,7 +520,34 @@ function aiChip(){const el=$('#aiChip'),l=[...jobs.values()].pop();el.className=
  el.querySelector('span').textContent=l||'';el.title=l||(AI?'Claude ulangan':aiDone?'Claude ulanmagan':'Claude ulanmoqda…');el.setAttribute('aria-label',el.title);
  $('#hStreak').hidden=!!l||!words().length}
 if(C){C.use('sample').then(async s=>{AI=s;aiDone=true;try{AIimg=!!(s&&(await s.limits()).images)}catch(e){}aiUI();schedule()}).catch(()=>{aiDone=true;aiUI()})}
-function aiUI(){$$('.ai-only').forEach(e=>e.hidden=!AI);const n=$('#aiNone');n.hidden=!!AI;n.textContent=aiDone?"Claude bu ko'rinishda ulanmagan. Ilovani claude.ai ichida oching.":'Claude ulanmoqda…';$('#aiGo').disabled=!AI;aiChip()}
+/* ---------- outside claude.ai: own AI server (Cloudflare Worker → Gemini) ---------- */
+const WK={url:LS.get('wkUrl',''),code:LS.get('wkCode','')};
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+const wkBase=u=>String(u||'').trim().replace(/\/+$/,'').replace(/\/ai$/,'');
+function workerAI(url,code){const base=wkBase(url);
+ async function call(prompt,opts={},asJson){
+  const images=[];for(const b of opts.images||[])images.push({mime:b.type||'image/jpeg',data:await b64(b)});
+  const stream=!!opts.onText&&!asJson;let r;
+  try{r=await fetch(base+'/ai',{method:'POST',headers:{'Content-Type':'application/json','X-Access-Code':code},body:JSON.stringify({prompt,images,tier:opts.modelTier==='complex'?'complex':'simple',json:!!asJson,stream}),signal:opts.signal})}
+  catch(e){if(opts.signal&&opts.signal.aborted)throw e;throw{code:'network',message:"AI serveriga ulanib bo'lmadi — internetni tekshiring"}}
+  if(!r.ok){let e={};try{e=(await r.json()).error||{}}catch(_){}throw{code:e.code||'http_'+r.status,message:e.message||('Server xatosi '+r.status)}}
+  if(!stream){const d=await r.json();return{text:d.text||'',truncated:!!d.truncated}}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='',trunc=false;
+  const eat=line=>{line=line.trim();if(!line.startsWith('data:'))return;try{const d=JSON.parse(line.slice(5));const c=(d.candidates||[])[0]||{};const t=((c.content&&c.content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(t){text+=t;try{opts.onText({text})}catch(_){}}if(c.finishReason==='MAX_TOKENS')trunc=true}catch(_){}};
+  for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){eat(buf.slice(0,i));buf=buf.slice(i+1)}}
+  eat(buf);return{text,truncated:trunc}}
+ const f=(p,o)=>call(p,o,false);f.json=async(p,o)=>parseJ((await call(p,o,true)).text);f.limits=async()=>({images:true});return f}
+async function wkCheck(url,code){const base=wkBase(url);if(!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$))/.test(base))throw{message:"Manzil https:// bilan boshlanishi kerak"};
+ let r;try{r=await fetch(base+'/ai',{method:'POST',headers:{'Content-Type':'application/json','X-Access-Code':code},body:'{}'})}catch(e){throw{message:"Serverga ulanib bo'lmadi — manzilni tekshiring"}}
+ if(r.status===400)return true;let e={};try{e=(await r.json()).error||{}}catch(_){}throw{message:e.message||('Server javobi: '+r.status)}}
+let brandObs=null;
+function brandGemini(on){const fix=n=>{if(n.nodeType===3){const pe=n.parentElement;if(pe&&n.data.includes('Claude')&&!pe.closest('script,style,textarea'))n.data=n.data.replace(/Claude/g,'Gemini')}else if(n.nodeType===1){for(const a of['title','aria-label','placeholder'])if(n.hasAttribute(a)&&n.getAttribute(a).includes('Claude'))n.setAttribute(a,n.getAttribute(a).replace(/Claude/g,'Gemini'))}};
+ const walk=root=>{fix(root);if(root.nodeType!==1)return;const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode())fix(n)};
+ if(brandObs){brandObs.disconnect();brandObs=null}if(!on)return;walk(document.body);
+ brandObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(walk);else fix(m.target)}});
+ brandObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']})}
+function useWorker(){if(C)return;AI=WK.url&&WK.code?workerAI(WK.url,WK.code):null;AIimg=!!AI;aiDone=true;brandGemini(!!AI);aiUI();if(AI)schedule()}
+function aiUI(){$$('.ai-only').forEach(e=>e.hidden=!AI);const n=$('#aiNone');n.hidden=!!AI;n.textContent=C?(aiDone?"Claude bu ko'rinishda ulanmagan. Ilovani claude.ai ichida oching.":'Claude ulanmoqda…'):"AI ulanmagan. Sozlamalar → «AI server» bo'limida serverni ulang.";$('#aiGo').disabled=!AI;aiChip()}
 function aiErr(e){return e&&e.code==='not_granted'?"Claude'dan foydalanishga ruxsat berilmadi":e&&e.code==='rate_limited'?"So'rovlar ko'payib ketdi, birozdan keyin urinib ko'ring":(e&&e.message)||'Claude javob bermadi'}
 function parseJ(t){const m=String(t||'').match(/[\[{][\s\S]*[\]}]/);if(!m)throw{message:"Javobni o'qib bo'lmadi"};return JSON.parse(m[0])}
 async function aiJSON(prompt,opts={},label){if(!AI)throw{code:'none',message:'Claude ulanmagan'};const j=aiJob(label||'Claude ishlamoqda…');
@@ -830,7 +857,12 @@ function settingsHTML(){const sy={ok:['var(--good)',"Hisobingizda saqlanmoqda"],
  <div class="stl">Mashq</div>
  <div class="sgrp">${tg('harakat',cfg.har,'Harakatlarni ko\'rsatish','Fatha, kasra, damma va boshqalar')}<div class="row2"><span>Kunlik maqsad</span><div class="seg" style="width:190px">${[10,20,30,50].map(g=>`<button data-goal="${g}" class="${cfg.goal===g?'on':''}">${g}</button>`).join('')}</div></div></div>
  <div class="stl">Ma'lumotlar</div>
- <div class="sgrp"><div class="row2"><span>Holat</span><span class="sbadge" style="background:color-mix(in srgb,${sy[0]} 14%,var(--card));color:${sy[0]}"><i style="background:${sy[0]}"></i>${sy[1]}</span></div><div class="row2"><span>So'zlar soni</span><b>${words().length} ta</b></div><div class="row2"><span>Claude</span><b style="color:${AI?'var(--good)':'var(--mute)'}">${AI?'Ulangan':aiDone?'Ulanmagan':'Ulanmoqda…'}</b></div></div>
+ <div class="sgrp"><div class="row2"><span>Holat</span><span class="sbadge" style="background:color-mix(in srgb,${sy[0]} 14%,var(--card));color:${sy[0]}"><i style="background:${sy[0]}"></i>${sy[1]}</span></div><div class="row2"><span>So'zlar soni</span><b>${words().length} ta</b></div><div class="row2"><span>${C?'Claude':'AI'}</span><b style="color:${AI?'var(--good)':'var(--mute)'}">${AI?'Ulangan':aiDone?'Ulanmagan':'Ulanmoqda…'}</b></div></div>
+ ${C?'':`<div class="stl">AI server (Gemini)</div>
+ <div class="sgrp" style="padding:14px 16px 12px"><label class="fld"><span>Server manzili</span><input type="url" id="wkUrl" value="${esc(WK.url)}" placeholder="https://istizkor-ai.….workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+ <label class="fld"><span>Kirish kodi</span><input type="password" id="wkCode" value="${esc(WK.code)}" placeholder="Worker'dagi ACCESS_CODE" autocomplete="off"></label>
+ <div style="display:flex;gap:8px"><button class="btn full" data-act="wksave">${WK.url?'Saqlash va tekshirish':'Ulash'}</button>${WK.url?'<button class="btn line" data-act="wkoff" style="flex:none">Uzish</button>':''}</div>
+ <p class="mute" id="wkMsg" style="font-size:12.5px;margin:10px 4px 2px">Rasmdan so'z ajratish va misollar shu server orqali ishlaydi. Manzil va kod faqat shu qurilmada saqlanadi, Gemini kaliti esa serverda turadi.</p></div>`}
  <button class="btn line full" data-act="io"><svg><use href="#i-save"/></svg>Zaxira nusxa / import</button>`}
 function openSettings(){sheet(settingsHTML(),'settings')}
 function openIO(){const data=JSON.stringify({app:'lugat',v:1,words:words().map(w=>({ar:w.ar,uz:w.uz,topic:w.topic,note:w.note||'',ex:w.ex||[]}))});
@@ -965,6 +997,9 @@ document.addEventListener('click',async e=>{const t=e.target;
  switch(act){
   case'close':closeSheet();cancelAsk();break;
   case'io':openIO();break;
+  case'wksave':{const u=wkBase($('#wkUrl').value),c=$('#wkCode').value.trim(),m=$('#wkMsg');if(!u||!c){m.textContent="Manzil va kodni kiriting";m.style.color='var(--bad)';break}
+   a.disabled=true;m.style.color='';m.textContent='Tekshirilmoqda…';wkCheck(u,c).then(()=>{WK.url=u;WK.code=c;LS.set('wkUrl',u);LS.set('wkCode',c);useWorker();toast('AI server ulandi');setBody(settingsHTML())}).catch(e=>{a.disabled=false;m.style.color='var(--bad)';m.textContent=e.message||'Xato'});break}
+  case'wkoff':WK.url='';WK.code='';LS.set('wkUrl','');LS.set('wkCode','');useWorker();toast('AI server uzildi');setBody(settingsHTML());break;
   case'starter':addStarter();break;
   case'quick':{const due=words().filter(isDue);start({type:words().length>=4?'mix':'card',words:due.slice(0,cfg.cnt==='all'?due.length:cfg.cnt)});break}
   case'setupAll':openSetup(null,[]);break;
@@ -1042,7 +1077,7 @@ document.addEventListener('keydown',e=>{
  if(c&&c.t==='card'){if(e.key===' '&&!c.flipped){e.preventDefault();flip()}else if(c.flipped&&(e.key==='1'||e.key==='2')){commit(c.w,e.key==='2');ses.i++;next()}return}
  if(c&&c.opts&&c.res==null&&/^[1-4]$/.test(e.key)){const id=c.opts[+e.key-1];if(id)pickOpt(id);return}
  if(e.key==='Enter'&&c&&e.target.tagName!=='BUTTON'){e.preventDefault();if(c.res==null&&c.pick)check();else if(c.res!=null)nextQ()}});
-drawThumbs();route();renderAll();aiUI();setSync(C?'wait':'local');applyMode(cfg.mode);
+drawThumbs();route();renderAll();aiUI();setSync(C?'wait':'local');applyMode(cfg.mode);if(!C)useWorker();
 }
 </script>
 </body>

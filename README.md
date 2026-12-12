@@ -19,10 +19,12 @@ Arabcha va o'zbekcha so'zlarni yodlash uchun telefonga mo'ljallangan ilova. Butu
 
 Ilova claude.ai artifakti sifatida yaratilgan va u yerda to'liq ishlaydi: so'zlar claude.ai hisobingizda saqlanadi, rasmdan so'z ajratish va misollar Claude orqali ishlaydi.
 
-`index.html` faylini oddiy brauzerda ochsangiz ham ishlaydi, lekin:
+Onlayn versiya: https://huzayfahjr.github.io/Istizkor/
+
+GitHub Pages'da (yoki oddiy brauzerda) ilova shunday ishlaydi:
 
 - so'zlar faqat shu brauzerda (`localStorage`) saqlanadi;
-- Claude talab qiladigan imkoniyatlar (rasmdan ajratish, avtomatik misollar, «Claude bilan to'ldirish») ko'rinmaydi.
+- rasmdan ajratish, avtomatik misollar va «to'ldirish» uchun o'z AI serveringizni ulash kerak. Bu Cloudflare Worker orqali bepul Gemini API bilan ishlaydi, sozlash yo'riqnomasi [worker/README.md](worker/README.md) faylida. Server ulanmagan bo'lsa, bu tugmalar ko'rinmaydi.
 
 Boshqa qurilmaga ko'chirish uchun Lug'at → Zaxira nusxa orqali so'zlarni nusxalab, u yerda import qiling.
 
