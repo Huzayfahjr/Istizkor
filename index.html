@@ -608,13 +608,16 @@ const statsDoc=()=>S.items.get('stats')||{id:'stats',kind:'s',days:{}};
 const isDue=w=>(w.due||0)<=Date.now();
 const isHard=w=>(w.bad||0)>0&&((w.bad||0)>=(w.ok||0)||(w.box||0)<2);
 const isLearned=w=>(w.box||0)>=4;
+/* progress = average level (0–5) of the words, so every step up shows */
+const mastery=a=>a.length?Math.round(a.reduce((s,w)=>s+Math.min(5,w.box||0),0)/(a.length*5)*100):0;
 const hasEx=w=>Array.isArray(w.ex)&&w.ex.length>0;
 function topicNames(){const s=new Set();for(const o of S.items.values()){if(o.kind==='t')s.add(o.name);else if(o.kind==='w')s.add(o.topic||'Boshqa')}return[...s].sort((a,b)=>a.localeCompare(b,'uz'))}
 function ensureTopic(n){n=String(n||'').trim()||'Boshqa';const id='t_'+hash(n.toLowerCase());if(!S.items.has(id))put({id,kind:'t',name:n,ts:Date.now()});return n}
 const findDup=(ar,except)=>{const n=normAr(ar);return n?words().find(w=>w.id!==except&&normAr(w.ar)===n):null};
 function newWord(ar,uz,topic,note,ex){return{id:'w_'+uid(),kind:'w',ar:String(ar).trim(),uz:String(uz).trim(),topic:ensureTopic(topic),note:note||'',ex:ex||[],box:0,due:0,ok:0,bad:0,seen:0,star:false,ts:Date.now()}}
-function grade(w,ok){const o={...S.items.get(w.id)||w};o.seen=(o.seen||0)+1;if(ok){o.ok=(o.ok||0)+1;o.box=Math.min(5,(o.box||0)+1)}else{o.bad=(o.bad||0)+1;o.box=0}
- o.due=Date.now()+IV[o.box]*DAY-(o.box?2*36e5:0);o.last=Date.now();put(o);
+function grade(w,ok){const o={...S.items.get(w.id)||w};o.seen=(o.seen||0)+1;const wasDue=isDue(o)||!(o.box||0);
+ if(ok){o.ok=(o.ok||0)+1;if(wasDue)o.box=Math.min(5,(o.box||0)+1)}else{o.bad=(o.bad||0)+1;o.box=Math.max(0,(o.box||0)-2)}
+ if(wasDue||!ok)o.due=Date.now()+IV[o.box]*DAY-(o.box?2*36e5:0);o.last=Date.now();put(o);
  const st=statsDoc(),days={...st.days},k=dkey();days[k]=(days[k]||0)+1;const ks=Object.keys(days).sort();while(ks.length>90)delete days[ks.shift()];put({...st,days})}
 function streak(){const d=statsDoc().days||{};let n=0,t=new Date();if(!d[dkey(t)])t.setDate(t.getDate()-1);while(d[dkey(t)]){n++;t.setDate(t.getDate()-1)}return n}
 function toast(m,ok){const t=$('#toast');t.innerHTML=(ok?'<svg><use href="#i-check"/></svg>':'')+'<span></span>';t.lastChild.textContent=m;t.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.opacity=0,2400)}
@@ -669,7 +672,7 @@ const ringSVG=(pc,col,w=5)=>{const R=20-w/2,L=2*Math.PI*R;return`<svg viewBox="0
 const PLAN_ART=`<svg class="art" viewBox="0 0 150 130" aria-hidden="true"><defs><linearGradient id="pc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe6d3"/></linearGradient></defs><g transform="rotate(-14 75 70)"><rect x="40" y="26" width="66" height="84" rx="12" fill="#fff" opacity=".35"/></g><g transform="rotate(9 80 70)"><rect x="46" y="20" width="68" height="88" rx="13" fill="url(#pc1)"/><rect x="46" y="20" width="68" height="20" rx="13" fill="#4b607f"/><rect x="46" y="32" width="68" height="8" fill="#4b607f"/><circle cx="62" cy="30" r="3" fill="#fff" opacity=".8"/><circle cx="98" cy="30" r="3" fill="#fff" opacity=".8"/><text x="80" y="88" text-anchor="middle" font-family="Noto Naskh Arabic,serif" font-size="38" font-weight="700" fill="#f3701e">ع</text></g><circle cx="122" cy="98" r="17" fill="#fff"/><path d="m114 98 5 5 10-10" stroke="#2e9a6a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function greetTxt(){const h=new Date().getHours();return h<5?'Xayrli tun':h<11?'Xayrli tong':h<17?'Xayrli kun':h<22?'Xayrli kech':'Xayrli tun'}
 function exName(k){return(EX.find(e=>e.k===k)||EX[1]).n}
-function renderHome(){const ws=words(),due=ws.filter(isDue),learned=ws.filter(isLearned).length,pc=ws.length?Math.round(learned/ws.length*100):0,sk=streak(),today=(statsDoc().days||{})[dkey()]||0,GOAL=cfg.goal||20,hard=ws.filter(isHard);
+function renderHome(){const ws=words(),due=ws.filter(isDue),learned=ws.filter(isLearned).length,pc=mastery(ws),sk=streak(),today=(statsDoc().days||{})[dkey()]||0,GOAL=cfg.goal||20,hard=ws.filter(isHard);
  $('#hbarI').style.width=pc+'%';$('#hStreak').querySelector('b').textContent=sk;aiChip();
  $('#gHi').textContent=greetTxt();
  const P=$('#plan');P.hidden=!!ws.length;
@@ -678,7 +681,7 @@ function renderHome(){const ws=words(),due=ws.filter(isDue),learned=ws.filter(is
  const V=$('#rev');V.hidden=!ws.length;
  if(ws.length)V.innerHTML=`<span class="rg">${ringSVG(pc,'var(--pri)',5)}<b>${pc}%</b></span><span class="tx"><b>${due.length?`${due.length} ta takrorlash`:'Reja bajarildi'}</b><small>Bugun ${today}/${GOAL} javob</small></span>${due.length?`<button class="btn acc" data-act="quick"><svg><use href="#i-play"/></svg>Boshlash</button>`:''}`;
  $('#statsSec').hidden=$('#stats3').hidden=!ws.length;
- $('#stats3').innerHTML=[[pc,'var(--pri)','i-check',`${pc}%`,'Yodlangan'],[today/GOAL*100,'#4b607f','i-card',`${today}/${GOAL}`,'Bugun'],[Math.min(sk,7)/7*100,'#b0825c','i-fire',`${sk} kun`,'Ketma-ket']].map(([p,c,i,v,l])=>`<div class="st" style="--c:${c}"><div class="rg">${ringSVG(p,c,5)}<span class="ic"><svg><use href="#${i}"/></svg></span></div><div><b>${v}</b><small>${l}</small></div></div>`).join('');
+ $('#stats3').innerHTML=[[pc,'var(--pri)','i-check',`${pc}%`,'O\'zlashtirish'],[today/GOAL*100,'#4b607f','i-card',`${today}/${GOAL}`,'Bugun'],[Math.min(sk,7)/7*100,'#b0825c','i-fire',`${sk} kun`,'Ketma-ket']].map(([p,c,i,v,l])=>`<div class="st" style="--c:${c}"><div class="rg">${ringSVG(p,c,5)}<span class="ic"><svg><use href="#${i}"/></svg></span></div><div><b>${v}</b><small>${l}</small></div></div>`).join('');
  const T=$('#tip2');T.hidden=!ws.length;
  if(ws.length)T.innerHTML=`<span class="k"><svg><use href="#i-spark"/></svg>Maslahat</span>`+(hard.length?`<p><b>${hard.length} ta so'z</b> sizga qiyin bo'lyapti. Ularni alohida <b>takrorlab</b> oling.</p><button class="btn sm soft" data-act="hardgo">Qiyinlarni mashq qilish</button>`
   :sk>=2?`<p><b>${sk} kundan beri</b> ketma-ket o'qiyapsiz. <b>Zo'r natija</b> — to'xtamang!</p>`
@@ -689,7 +692,7 @@ function renderHome(){const ws=words(),due=ws.filter(isDue),learned=ws.filter(is
  const exn=exName(cfg.ex==='blank'?'choice':cfg.ex);
  $('#tgl').hidden=!tn.length||tselMode;$('#tgl').querySelector('span').textContent=`tugmasi «${exn}» mashqini darhol boshlaydi`;
  const ring=(p,c)=>ringSVG(p,c,4);
- const card=t=>{const a=ws.filter(w=>(w.topic||'Boshqa')===t),l=a.filter(isLearned).length,d=a.filter(isDue).length,p=a.length?Math.round(l/a.length*100):0,c=tcol(t);
+ const card=t=>{const a=ws.filter(w=>(w.topic||'Boshqa')===t),l=a.filter(isLearned).length,d=a.filter(isDue).length,p=mastery(a),c=tcol(t);
   return`<li class="tc ${tsel.has(t)?'sel':''}" data-t="${esc(t)}" style="--c:${c}"><button class="open" data-act="topen" aria-label="${esc(t)}: mashq sozlamalari"><span class="av">${ring(p,c)}<span class="tav">${esc([...t][0]||'?')}</span></span><span class="tx"><span class="nm">${esc(t)}</span><span class="mt">${a.length} ta so'z · <span class="pc">${p}%</span>${d?` · <span class="due">${d} takror</span>`:''}</span></span></button>${tselMode?'<span class="ck"><svg><use href="#i-check"/></svg></span>':`<button class="go" data-act="tgo" aria-label="${esc(t)}: ${exn} mashqini boshlash" ${a.length?'':'disabled'}><svg><use href="#i-play"/></svg></button>`}</li>`};
  $('#tgrid').innerHTML=!ws.length&&!tn.length?'':(tn.length>1&&!tselMode?`<li class="tc all" style="--c:#f3701e"><button class="open" data-act="setupAll" aria-label="Barcha so'zlar: mashq sozlamalari"><span class="av">${ring(pc,'#f3701e')}<span class="tav"><svg><use href="#i-book"/></svg></span></span><span class="tx"><span class="nm">Barcha so'zlar</span><span class="mt">${ws.length} ta so'z · ${tn.length} mavzu</span></span></button><button class="go" data-act="allgo" aria-label="Barcha so'zlar: ${exn} mashqini boshlash"><svg><use href="#i-play"/></svg></button></li>`:'')
   +tn.map(card).join('')+(tselMode?'':`<li><button class="tc addt" data-act="tnew"><span><svg><use href="#i-plus"/></svg></span>Yangi mavzu</button></li>`);
