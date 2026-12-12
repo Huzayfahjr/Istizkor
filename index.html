@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Istizkor — arabcha–o'zbekcha lug'at</title>
 <meta name="claude:search" content="Telefonda ishlatish uchun arabcha va o'zbekcha so'z yodlash ilovasi. Bosh sahifada mavzular va yodlash natijasi turadi; har bir mavzu bo'yicha kartochka, test, yozish, juftlash va gapni to'ldirish mashqlari bor. So'zlarni qo'lda, ro'yxat bilan yoki rasmdan Claude yordamida qo'shish va har bir so'zga misol gaplar yaratish mumkin. Yumshoq ranglardagi sodda mobil ilova, Anki kabi takrorlash tizimi bilan.">
+<meta name="theme-color" content="#f6f1ec">
+<script>(function(){if(/claude|anthropic/.test(location.hostname))return;var h=document.head,a=function(t,o){var e=document.createElement(t);for(var k in o)e.setAttribute(k,o[k]);h.appendChild(e)};a('link',{rel:'manifest',href:'manifest.webmanifest'});a('link',{rel:'icon',type:'image/png',href:'icons/icon-192.png'});a('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});a('meta',{name:'mobile-web-app-capable',content:'yes'});a('meta',{name:'apple-mobile-web-app-capable',content:'yes'});a('meta',{name:'apple-mobile-web-app-title',content:'Istizkor'})})()</script>
 <script>try{var m=JSON.parse(localStorage.getItem("lugat.mode"));if(m==="light"||m==="dark")document.documentElement.dataset.mode=m}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,6 +164,9 @@ textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus
 .allb{margin-top:12px}
 .hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 2px 14px}.hhead small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}.hhead h1{font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
 .hhead .acts{display:flex;gap:6px}.hhead .acts .btn{min-height:38px;padding:6px 13px;font-size:13.5px}.hhead .acts .btn.on{background:var(--dark);color:var(--ondark)}
+.instbar{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 10px;border-radius:22px;margin-bottom:12px;background:var(--card);box-shadow:var(--sh)}
+.instbar img{width:40px;height:40px;border-radius:12px;flex:none}.instbar div{flex:1;line-height:1.3}.instbar b{display:block;font-size:14.5px;font-weight:600}.instbar small{color:var(--mute);font-size:12.5px}
+.instbar .btn{flex:none;padding:8px 14px;font-size:13.5px}.instbar .x{flex:none;width:32px;height:32px;border:0;background:none;color:var(--mute);border-radius:50%;display:grid;place-items:center;cursor:pointer}.instbar .x svg{width:16px;height:16px}
 .rev{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:24px;margin-bottom:16px;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--glow) 75%,transparent),transparent 70%),var(--card);box-shadow:var(--sh)}
 .rev .rg{position:relative;width:50px;height:50px;flex:none}.rev .rg svg{width:100%;height:100%}.rev .rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700}
 .rev .tx{flex:1;min-width:0}.rev .tx b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}.rev .tx small{font-size:12.5px;color:var(--mute);white-space:nowrap}.rev .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rev .btn{min-height:42px;padding:8px 16px;font-size:14px}
@@ -186,6 +191,7 @@ textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus
 <main class="app">
 <section id="v-asosiy" class="view">
  <div class="hhead"><div><small id="gHi">Xayrli kun</small><h1>Mavzular</h1></div><div class="acts"><button class="btn line" id="tselMode">Tanlash</button></div></div>
+ <div class="instbar" id="instBar" hidden><img src="icons/icon-192.png" alt=""><div><b>Ilova qilib o'rnating</b><small>Bosh ekrandan, to'liq ekranda ochiladi</small></div><button class="btn" data-act="install">O'rnatish</button><button class="x" data-act="insthide" aria-label="Yopish"><svg><use href="#i-x"/></svg></button></div>
  <div class="plan homeplan" id="plan" hidden></div>
  <div class="rev" id="rev" hidden></div>
  <p class="tgl" id="tgl" hidden><svg><use href="#i-play"/></svg><span></span></p>
@@ -546,6 +552,14 @@ function brandGemini(on){const fix=n=>{if(n.nodeType===3){const pe=n.parentEleme
  if(brandObs){brandObs.disconnect();brandObs=null}if(!on)return;walk(document.body);
  brandObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(walk);else fix(m.target)}});
  brandObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']})}
+/* ---------- installable app (PWA) ---------- */
+let instEvt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+function instUI(){const b=$('#instBar');if(!b)return;const hid=+LS.get('instHide',0);b.hidden=!(instEvt&&!C&&!isStandalone()&&Date.now()-hid>14*864e5)}
+async function doInstall(){if(!instEvt){openSettings();return}const e=instEvt;instEvt=null;e.prompt();try{const r=await e.userChoice;if(r&&r.outcome==='accepted')toast("Ilova o'rnatilmoqda",true)}catch(_){}instUI();if($('#sheet')&&!$('#sheet').hidden&&$('#wkUrl'))setBody(settingsHTML())}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
+addEventListener('appinstalled',()=>{instEvt=null;instUI();toast("Istizkor o'rnatildi — bosh ekrandan oching",true)});
+function regSW(){if(C||!('serviceWorker' in navigator))return;if(!(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))return;navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function useWorker(){if(C)return;AI=WK.url&&WK.code?workerAI(WK.url,WK.code):null;AIimg=!!AI;aiDone=true;brandGemini(!!AI);aiUI();if(AI)schedule()}
 function aiUI(){$$('.ai-only').forEach(e=>e.hidden=!AI);const n=$('#aiNone');n.hidden=!!AI;n.textContent=C?(aiDone?"Claude bu ko'rinishda ulanmagan. Ilovani claude.ai ichida oching.":'Claude ulanmoqda…'):"AI ulanmagan. Sozlamalar → «AI server» bo'limida serverni ulang.";$('#aiGo').disabled=!AI;aiChip()}
 function aiErr(e){return e&&e.code==='not_granted'?"Claude'dan foydalanishga ruxsat berilmadi":e&&e.code==='rate_limited'?"So'rovlar ko'payib ketdi, birozdan keyin urinib ko'ring":(e&&e.message)||'Claude javob bermadi'}
@@ -844,7 +858,7 @@ function drawEdEx(){$('#edExList').innerHTML=edEx.map((e,i)=>`<div class="exed">
 function syncEdEx(){$$('#edExList [data-ei]').forEach(el=>{const e=edEx[+el.dataset.ei];if(e){if(el.dataset.f==='ar'&&e.ar!==el.value){e.ar=el.value;e.w=''}else if(el.dataset.f==='uz')e.uz=el.value}})}
 function effMode(){return cfg.mode!=='auto'?cfg.mode:(document.documentElement.dataset.theme==='dark'||document.documentElement.dataset.theme==='light'?document.documentElement.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}
 function applyMode(m){cfg.mode=m;LS.set('mode',m);if(m==='auto')delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=m;modeIcon()}
-function modeIcon(){const d=effMode()==='dark';$('#modeBtn').innerHTML=`<svg><use href="#${d?'i-sun':'i-moon'}"/></svg>`;$('#modeBtn').title=d?'Kunduzgi rejimga o\'tish':'Tungi rejimga o\'tish'}
+function modeIcon(){const d=effMode()==='dark';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=d?'#14110f':'#f6f1ec';$('#modeBtn').innerHTML=`<svg><use href="#${d?'i-sun':'i-moon'}"/></svg>`;$('#modeBtn').title=d?'Kunduzgi rejimga o\'tish':'Tungi rejimga o\'tish'}
 new MutationObserver(()=>modeIcon()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{modeIcon();if(SH.kind==='settings')setBody(settingsHTML())});
 function settingsHTML(){const sy={ok:['var(--good)',"Hisobingizda saqlanmoqda"],local:['#e8b84a','Faqat shu qurilmada'],wait:['#e8b84a','Ulanmoqda…'],slow:['#e8b84a','Sinxronlash kutilmoqda'],err:['var(--bad)','Saqlashda xato']}[S.sync||'wait'];
@@ -856,7 +870,8 @@ function settingsHTML(){const sy={ok:['var(--good)',"Hisobingizda saqlanmoqda"],
  <div class="sgrp">${tg('sKsnd',cfg.ksnd,'Bosilish ovozi','Har bir tugma bosilganda')}${cfg.ksnd?`<div class="row2" style="flex-wrap:wrap;padding:10px 0 12px;gap:8px"><span>Ovoz turi</span><div class="seg" style="width:100%">${[['tik','Mayin tik'],['soft','Yumshoq'],['bubble','Pufak'],['click','Chiqillash']].map(([v,l])=>`<button data-snd="${v}" class="${(cfg.ksndType||'tik')===v?'on':''}" style="font-size:13px;padding:7px 2px">${l}</button>`).join('')}</div></div>`:''}${tg('sKvib',cfg.kvib,'Tebranish','Telefon qisqa titraydi')}${tg('sKpop',cfg.kpop,'Harf kattalashib chiqsin','Bosilgan harf tugma tepasida ko\'rinadi')}</div>
  <div class="stl">Mashq</div>
  <div class="sgrp">${tg('harakat',cfg.har,'Harakatlarni ko\'rsatish','Fatha, kasra, damma va boshqalar')}<div class="row2"><span>Kunlik maqsad</span><div class="seg" style="width:190px">${[10,20,30,50].map(g=>`<button data-goal="${g}" class="${cfg.goal===g?'on':''}">${g}</button>`).join('')}</div></div></div>
- <div class="stl">Ma'lumotlar</div>
+ ${C||isStandalone()?'':`<div class="stl">Ilova</div><div class="sgrp" style="padding:14px 16px 12px">${instEvt?`<button class="btn full" data-act="install"><svg><use href="#i-save"/></svg>Ilovani o'rnatish</button><p class="mute" style="font-size:12.5px;margin:10px 4px 2px">Bosh ekranda Istizkor ikonkasi paydo bo'ladi. Ilova brauzer qatorisiz, to'liq ekranda va internetsiz ham ochiladi.</p>`:`<p style="margin:0 4px;font-size:14px;line-height:1.5">Chrome'da o'ng yuqoridagi <b>⋮</b> menyusini oching va <b>«Ilovani o'rnatish»</b> yoki <b>«Bosh ekranga qo'shish»</b> ni tanlang.</p>`}</div>`}
+<div class="stl">Ma'lumotlar</div>
  <div class="sgrp"><div class="row2"><span>Holat</span><span class="sbadge" style="background:color-mix(in srgb,${sy[0]} 14%,var(--card));color:${sy[0]}"><i style="background:${sy[0]}"></i>${sy[1]}</span></div><div class="row2"><span>So'zlar soni</span><b>${words().length} ta</b></div><div class="row2"><span>${C?'Claude':'AI'}</span><b style="color:${AI?'var(--good)':'var(--mute)'}">${AI?'Ulangan':aiDone?'Ulanmagan':'Ulanmoqda…'}</b></div></div>
  ${C?'':`<div class="stl">AI server (Gemini)</div>
  <div class="sgrp" style="padding:14px 16px 12px"><label class="fld"><span>Server manzili</span><input type="url" id="wkUrl" value="${esc(WK.url)}" placeholder="https://istizkor-ai.….workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -997,6 +1012,8 @@ document.addEventListener('click',async e=>{const t=e.target;
  switch(act){
   case'close':closeSheet();cancelAsk();break;
   case'io':openIO();break;
+  case'install':doInstall();break;
+  case'insthide':LS.set('instHide',Date.now());instUI();break;
   case'wksave':{const u=wkBase($('#wkUrl').value),c=$('#wkCode').value.trim(),m=$('#wkMsg');if(!u||!c){m.textContent="Manzil va kodni kiriting";m.style.color='var(--bad)';break}
    a.disabled=true;m.style.color='';m.textContent='Tekshirilmoqda…';wkCheck(u,c).then(()=>{WK.url=u;WK.code=c;LS.set('wkUrl',u);LS.set('wkCode',c);useWorker();toast('AI server ulandi');setBody(settingsHTML())}).catch(e=>{a.disabled=false;m.style.color='var(--bad)';m.textContent=e.message||'Xato'});break}
   case'wkoff':WK.url='';WK.code='';LS.set('wkUrl','');LS.set('wkCode','');useWorker();toast('AI server uzildi');setBody(settingsHTML());break;
@@ -1077,7 +1094,7 @@ document.addEventListener('keydown',e=>{
  if(c&&c.t==='card'){if(e.key===' '&&!c.flipped){e.preventDefault();flip()}else if(c.flipped&&(e.key==='1'||e.key==='2')){commit(c.w,e.key==='2');ses.i++;next()}return}
  if(c&&c.opts&&c.res==null&&/^[1-4]$/.test(e.key)){const id=c.opts[+e.key-1];if(id)pickOpt(id);return}
  if(e.key==='Enter'&&c&&e.target.tagName!=='BUTTON'){e.preventDefault();if(c.res==null&&c.pick)check();else if(c.res!=null)nextQ()}});
-drawThumbs();route();renderAll();aiUI();setSync(C?'wait':'local');applyMode(cfg.mode);if(!C)useWorker();
+drawThumbs();route();renderAll();aiUI();setSync(C?'wait':'local');applyMode(cfg.mode);if(!C){useWorker();regSW();instUI()}
 }
 </script>
 </body>

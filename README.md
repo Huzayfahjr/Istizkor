@@ -21,6 +21,8 @@ Ilova claude.ai artifakti sifatida yaratilgan va u yerda to'liq ishlaydi: so'zla
 
 Onlayn versiya: https://huzayfahjr.github.io/Istizkor/
 
+**Telefonga ilova qilib o'rnatish:** saytni Chrome'da oching va «O'rnatish» tugmasini bosing (yoki ⋮ → «Ilovani o'rnatish»). Shundan keyin ilova bosh ekrandan, brauzer qatorisiz, to'liq ekranda ochiladi. Mashqlar va lug'at internetsiz ham ishlaydi.
+
 GitHub Pages'da (yoki oddiy brauzerda) ilova shunday ishlaydi:
 
 - so'zlar faqat shu brauzerda (`localStorage`) saqlanadi;
