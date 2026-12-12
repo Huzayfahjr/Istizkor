@@ -1,4 +1,6 @@
-# Arabcha–o'zbekcha lug'at
+# Istizkor — استذكار
+
+Arabcha–o'zbekcha lug'at. *Istizkor* — darsni takrorlab, xotirada mustahkamlash.
 
 Arabcha va o'zbekcha so'zlarni yodlash uchun telefonga mo'ljallangan ilova. Butun ilova bitta `index.html` faylidan iborat.
 
