@@ -32,6 +32,10 @@ button,input,select,textarea{font:inherit;color:inherit}.mute{color:var(--mute)}
 button,a,label,summary{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 :focus{outline:none}:focus-visible{outline:2px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}@media(hover:none){:focus-visible{outline:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* full-screen app: keep the header and practice bar clear of the camera cut-out */
+header.top{height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.sbar{padding-top:calc(10px + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
@@ -206,7 +210,7 @@ textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus
 .vhead{display:flex;align-items:center;gap:8px;margin:8px 2px 14px}.vhead h1{margin-inline-end:auto;font-size:30px;font-weight:700;letter-spacing:-.035em;display:flex;align-items:center;gap:10px}
 .vhead .cnt{font-size:13px;font-weight:600;color:var(--mute);background:var(--card);box-shadow:var(--sh);padding:4px 11px;border-radius:99px;letter-spacing:0}.vhead .cnt:empty{display:none}
 .vhead .icon{background:var(--card);box-shadow:var(--sh);color:var(--ink);width:44px;height:44px}.vhead .icon.on{background:var(--dark);color:var(--ondark)}
-.tools{position:sticky;top:60px;z-index:10;padding:4px 0 10px;display:grid;gap:10px;background:linear-gradient(var(--bg) 78%,transparent)}
+.tools{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:10;padding:4px 0 10px;display:grid;gap:10px;background:linear-gradient(var(--bg) 78%,transparent)}
 .sbox{position:relative;display:block}.sbox svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--mute)}.sbox input{min-height:52px;border-radius:99px;border:0;padding-left:48px;padding-right:104px;box-shadow:0 1px 2px rgb(60 40 20/.04),0 8px 24px rgb(60 40 20/.06)}
 .sbox select{position:absolute;right:6px;top:6px;bottom:6px;width:auto;min-height:0;border:0;box-shadow:none;background:color-mix(in srgb,var(--beige) 60%,var(--card));color:var(--ink);border-radius:99px;padding:0 12px;font-size:13px;font-weight:600}
 .wlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
@@ -274,7 +278,7 @@ details.txt{margin-top:12px}details.txt summary{cursor:pointer;font-weight:600;c
 .stg{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.stg li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mute)}.stg li i{width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
 .stg li.run{color:var(--ink);font-weight:600}.stg li.run i{border-color:var(--pri);border-top-color:transparent;animation:sp .8s linear infinite}.stg li.ok i{background:var(--good);border-color:var(--good)}.stg li.ok i::after{content:"";width:7px;height:3px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}.stg li.err{color:var(--bad)}.stg li.err i{background:var(--bad);border-color:var(--bad)}
 .live{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;direction:rtl}.live span{font:17px "Noto Naskh Arabic",serif;color:var(--arc);padding:1px 12px;border-radius:99px;background:color-mix(in srgb,var(--beige) 45%,var(--card));animation:pop .3s}@keyframes pop{from{opacity:0;transform:scale(.8)}}
-.srcbox{position:sticky;top:60px;z-index:9;margin:16px 0 12px;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--sh)}
+.srcbox{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:9;margin:16px 0 12px;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--sh)}
 .srcbox summary{padding:11px 16px;font-weight:600;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}.srcbox summary::-webkit-details-marker{display:none}.srcbox summary .mute{font-size:12px;font-weight:500}
 .srcbox img{width:100%;max-height:22vh;object-fit:contain;display:block;background:color-mix(in srgb,var(--beige) 40%,var(--bg))}.srcbox .ar{padding:12px 16px;font-size:17px;white-space:pre-wrap;max-height:22vh;overflow:auto}
 .srctabs{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto}.srctabs button{border:0;background:var(--bg);border-radius:99px;padding:4px 12px;cursor:pointer;font-size:12px;font-weight:600;flex:none}.srctabs button.on{background:var(--dark);color:var(--ondark)}
