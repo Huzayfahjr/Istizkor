@@ -37,7 +37,7 @@ button,a,label,summary{touch-action:manipulation;-webkit-user-select:none;user-s
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7.5 14h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -373,12 +373,15 @@ details.txt{margin-top:12px}details.txt summary{cursor:pointer;font-weight:600;c
 #sbody.hasfoot{padding-bottom:0}
 .sfoot::before{content:'';position:absolute;left:-18px;right:-18px;bottom:100%;height:14px;background:linear-gradient(transparent,var(--card));pointer-events:none}
 .shtop::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--card),transparent);pointer-events:none}
-.opt{margin-bottom:16px}.opt>label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 4px 8px}
+.opt{margin-bottom:12px}.opt>label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 4px 6px}
 .xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.xt{border:1.5px solid transparent;background:color-mix(in srgb,var(--beige) 35%,var(--card));border-radius:18px;padding:12px 4px 10px;display:grid;justify-items:center;gap:7px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink)}
+.xt{border:1.5px solid transparent;background:color-mix(in srgb,var(--beige) 35%,var(--card));border-radius:18px;padding:10px 4px 9px;display:grid;justify-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink)}
 .xt .xi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,var(--card));color:color-mix(in srgb,var(--c) 85%,var(--ink));transition:background .15s,color .15s}.xt .xi svg{width:20px;height:20px}
 .xt.on{border-color:var(--dark);background:var(--card);box-shadow:var(--sh)}.xt.on .xi{background:var(--c);color:#fff}.xt:disabled{opacity:.4}
-.tacts{display:flex;gap:6px;margin:4px 0 0;flex-wrap:wrap}.tacts .btn{flex:1}
+.tacts{display:flex;gap:6px;margin:4px 0 0;flex-wrap:wrap}
+.shead h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmenu{display:grid;gap:8px;padding-bottom:6px}.mrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;text-align:start;cursor:pointer}
+.mrow svg{width:20px;height:20px;color:var(--mute)}.mrow span{display:grid;gap:1px}.mrow small{font-size:12.5px;font-weight:500;color:var(--mute)}.mrow.bad,.mrow.bad svg{color:var(--bad)}.mrow:active{transform:scale(.98)}.tacts .btn{flex:1}
 .wd{position:relative;overflow:hidden;text-align:center;display:grid;gap:2px;padding:30px 16px 18px;border-radius:26px;margin-bottom:12px;background:radial-gradient(70% 90% at 100% 100%,color-mix(in srgb,var(--glow) 70%,transparent),transparent 70%),color-mix(in srgb,var(--beige) 30%,var(--card))}
 .wd .a{font-size:46px;font-weight:700;color:var(--arc);line-height:1.5}.wd .u{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .wd .lvlb{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:500;color:var(--mute)}
@@ -699,7 +702,7 @@ function setupHTML(){const ws=setupWords?setupWords.map(id=>S.items.get(id)).fil
  for(const t of[...cfg.topics])if(!tn.includes(t))cfg.topics.delete(t);
  const seg=(attr,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button data-${attr}="${v}" class="${String(cur)===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
  const title=setupWords?`${ws.length} ta tanlangan so'z`:setupTopic&&cfg.topics.size===1?esc(setupTopic):cfg.topics.size>1?`${cfg.topics.size} ta mavzu`:'Mashq';
- return `${shead(title)}
+ return `${setupTopic?`<div class="shead" data-t="${esc(setupTopic)}"><h3>${title}</h3><button class="icon" data-act="tmenu" aria-label="Mavzu amallari"><svg><use href="#i-more"/></svg></button><button class="icon" data-act="close" aria-label="Yopish"><svg><use href="#i-x"/></svg></button></div>`:shead(title)}
  <div class="opt"><label>Mashq turi</label><div class="xgrid">${EX.map(e=>`<button class="xt ${cfg.ex===e.k?'on':''}" data-ex="${e.k}" style="--c:${e.c}" ${e.k==='blank'&&!anyEx?'disabled title="Avval so\'zlarga misollar kerak"':''}><span class="xi"><svg><use href="#${e.i}"/></svg></span>${e.n}</button>`).join('')}</div></div>
  ${cfg.ex==='match'?'':`<div class="opt"><label>Yo'nalish</label>${seg('d',[['ar','Arab → O\'zb'],['uz','O\'zb → Arab'],['mix','Aralash']],cfg.dir)}</div>`}
  ${setupWords?`<div class="chips" style="margin:-4px 0 16px">${ws.slice(0,12).map(w=>`<span class="chip" style="cursor:default"><span class="ar" lang="ar" dir="rtl" style="font-size:16px;color:var(--arc)">${esc(arv(w.ar))}</span>${esc(w.uz)}</span>`).join('')}${ws.length>12?`<span class="chip" style="cursor:default">+${ws.length-12}</span>`:''}</div>`:''}
@@ -707,7 +710,7 @@ function setupHTML(){const ws=setupWords?setupWords.map(id=>S.items.get(id)).fil
  ${setupTopic||setupWords?'':`<div class="opt"><label>Mavzular · ${cfg.topics.size?cfg.topics.size+' ta tanlandi':'hammasi'}</label><div class="chips">${tn.map(t=>`<button class="chip ${cfg.topics.has(t)?'on':''}" data-top="${esc(t)}"><span class="dot" style="--c:${tcol(t)}"></span>${esc(t)}</button>`).join('')}</div></div>`}
  <div class="opt"><label>Savollar soni</label>${seg('c',[[10,'10'],[20,'20'],[30,'30'],['all','Hammasi']],cfg.cnt)}</div>
  <label class="sw"><input type="checkbox" id="harakat" ${cfg.har?'checked':''}> Harakatlarni ko'rsatish</label>
- ${setupTopic?`<div class="tacts" data-t="${esc(setupTopic)}"><button class="btn line sm" data-act="twords">So'zlar</button><button class="btn line sm" data-act="tren">Nomi</button><button class="btn line sm" data-act="tdel" style="color:var(--bad)">O'chirish</button></div>`:''}
+
  <div class="sfoot"><button class="btn big full" data-act="go" ${p.length?'':'disabled'}>${p.length?`Boshlash · ${n} ta so'z`:"Bu tanlovga mos so'z yo'q"}</button></div>`}
 function openSetup(topic,topics,wl){setupTopic=topic||null;setupWords=wl&&wl.length?wl:null;if(setupWords&&cfg.ex==='match'&&setupWords.length<2)cfg.ex='choice';cfg.topics=new Set(topic?[topic]:topics||[]);cfg.st='all';sheet(setupHTML(),'setup')}
 
@@ -1059,6 +1062,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   case'topen':if(tselMode){tsel.has(tn)?tsel.delete(tn):tsel.add(tn);renderHome()}else openSetup(tn);break;
   case'hardgo':{const ws=words().filter(isHard);start({type:words().length>=4?'choice':'card',words:ws.slice(0,20)});break}
   case'tnew':{const n=await askText('Yangi mavzu','');if(n){if(topicNames().includes(n))toast('Bunday mavzu bor');else{ensureTopic(n);toast(`«${n}» yaratildi`,1)}}break}
+  case'tmenu':{const w=words().filter(x=>(x.topic||'Boshqa')===tn).length;sheet(`${shead(esc(tn))}<div class="tmenu" data-t="${esc(tn)}"><button class="mrow" data-act="twords"><svg><use href="#i-list"/></svg><span>So'zlarni ko'rish<small>${w} ta so'z</small></span></button><button class="mrow" data-act="tren"><svg><use href="#i-edit"/></svg><span>Nomini o'zgartirish</span></button><button class="mrow bad" data-act="tdel"><svg><use href="#i-trash"/></svg><span>Mavzuni o'chirish</span></button></div>`,'tmenu');break}
   case'twords':closeSheet();fTop=tn;$('#q').value='';go('lugat');renderList();break;
   case'tren':{const nn=await askText("Mavzu nomi",tn);if(nn&&nn!==tn){ensureTopic(nn);words().filter(w=>(w.topic||'Boshqa')===tn).forEach(w=>put({...w,topic:nn}));if(hash(nn.toLowerCase())!==hash(tn.toLowerCase()))drop('t_'+hash(tn.toLowerCase()));toast('Nomi o\'zgardi',1)}break}
   case'tdel':{const cnt=words().filter(w=>(w.topic||'Boshqa')===tn).length;const r=cnt?await ask(`«${tn}» o'chirilsinmi?`,`Bu mavzuda ${cnt} ta so'z bor.`,[{t:"So'zlarni «Boshqa»ga o'tkazish",c:'soft',v:1},{t:"So'zlari bilan o'chirish",c:'bad',v:2},{t:'Bekor',c:'line',v:0}]):await ask(`«${tn}» o'chirilsinmi?`,"Mavzu bo'sh.",[{t:"O'chirish",c:'bad',v:1},{t:'Bekor',c:'line',v:0}]);
