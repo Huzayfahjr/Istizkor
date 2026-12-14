@@ -201,7 +201,7 @@ header.top{height:calc(60px + var(--sat,env(safe-area-inset-top)));padding-top:v
  <div class="rev" id="rev" hidden></div>
  <p class="tgl" id="tgl" hidden><svg><use href="#i-play"/></svg><span></span></p>
  <ul class="tg" id="tgrid"></ul>
- <div class="actbar" id="tsel" hidden><button class="btn big full acc" id="tselGo">Tanlanganlarni mashq qilish</button></div>
+ <div class="actbar tselbar" id="tsel" hidden><div class="tselrow"><button class="btn big full acc" id="tselGo">Tanlanganlarni mashq qilish</button><button class="tdelb" id="tselDel" aria-label="Tanlangan mavzularni o'chirish" title="O'chirish"><svg><use href="#i-trash"/></svg></button></div></div>
  <div class="sec" id="statsSec" style="margin-top:26px"><span>Natijalar</span></div>
  <div class="stats3" id="stats3" style="margin-top:0"></div>
  <div class="tip2" id="tip2" hidden></div>
@@ -381,6 +381,8 @@ details.txt{margin-top:12px}details.txt summary{cursor:pointer;font-weight:600;c
 .tacts{display:flex;gap:6px;margin:4px 0 0;flex-wrap:wrap}
 .shead h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tmenu{display:grid;gap:8px;padding-bottom:6px}
+.tselrow{display:flex;gap:8px}.tselrow .btn{flex:1}.tdelb{flex:none;width:56px;border:0;border-radius:20px;background:color-mix(in srgb,var(--bad) 22%,transparent);color:#ff8a7a;display:grid;place-items:center;cursor:pointer}.tdelb svg{width:22px;height:22px}.tdelb:active{transform:scale(.95)}
+#tgrid .tc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .lnk{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rvhero{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;margin-bottom:14px;background:radial-gradient(80% 120% at 100% 100%,color-mix(in srgb,var(--glow) 70%,transparent),transparent 70%),color-mix(in srgb,var(--beige) 30%,var(--card))}
 .rvhero .xi{--c:var(--pri);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--pri);color:#fff;flex:none}.rvhero .xi svg{width:22px;height:22px}
@@ -712,13 +714,13 @@ function renderHome(){const ws=words(),due=ws.filter(isDue),learned=ws.filter(is
  const tn=topicNames();for(const t of[...tsel])if(!tn.includes(t))tsel.delete(t);if(tn.length<2&&tselMode){tselMode=false;tsel.clear()}
  $('#tselMode').textContent=tselMode?'Bekor':'Tanlash';$('#tselMode').classList.toggle('on',tselMode);$('#tselMode').hidden=tn.length<2;
  const exn=exName(cfg.ex==='blank'?'choice':cfg.ex);
- $('#tgl').hidden=!tn.length||tselMode;$('#tgl').querySelector('span').textContent=`tugmasi «${exn}» mashqini darhol boshlaydi`;
+ $('#tgl').hidden=!tn.length||tselMode;$('#tgl').querySelector('span').textContent=`«${exn}» mashqini boshlaydi · mavzuni uzoq bosing — o'chirish, nomini o'zgartirish`;
  const ring=(p,c)=>ringSVG(p,c,4);
  const card=t=>{const a=ws.filter(w=>(w.topic||'Boshqa')===t),l=a.filter(isLearned).length,d=a.filter(isDue).length,p=mastery(a),c=tcol(t);
   return`<li class="tc ${tsel.has(t)?'sel':''}" data-t="${esc(t)}" style="--c:${c}"><button class="open" data-act="topen" aria-label="${esc(t)}: mashq sozlamalari"><span class="av">${ring(p,c)}<span class="tav">${esc([...t][0]||'?')}</span></span><span class="tx"><span class="nm">${esc(t)}</span><span class="mt">${a.length} ta so'z · <span class="pc">${p}%</span>${d?` · <span class="due">${d} takror</span>`:''}</span></span></button>${tselMode?'<span class="ck"><svg><use href="#i-check"/></svg></span>':`<button class="go" data-act="tgo" aria-label="${esc(t)}: ${exn} mashqini boshlash" ${a.length?'':'disabled'}><svg><use href="#i-play"/></svg></button>`}</li>`};
  $('#tgrid').innerHTML=!ws.length&&!tn.length?'':(tn.length>1&&!tselMode?`<li class="tc all" style="--c:#f3701e"><button class="open" data-act="setupAll" aria-label="Barcha so'zlar: mashq sozlamalari"><span class="av">${ring(pc,'#f3701e')}<span class="tav"><svg><use href="#i-book"/></svg></span></span><span class="tx"><span class="nm">Barcha so'zlar</span><span class="mt">${ws.length} ta so'z · ${tn.length} mavzu</span></span></button><button class="go" data-act="allgo" aria-label="Barcha so'zlar: ${exn} mashqini boshlash"><svg><use href="#i-play"/></svg></button></li>`:'')
   +tn.map(card).join('')+(tselMode?'':`<li><button class="tc addt" data-act="tnew"><span><svg><use href="#i-plus"/></svg></span>Yangi mavzu</button></li>`);
- $('#tsel').hidden=!tselMode||!tsel.size;$('#tselGo').textContent=`${tsel.size} ta mavzuni birga mashq qilish`}
+ $('#tsel').hidden=!tselMode||!tsel.size;$('#tselGo').textContent=`${tsel.size} ta mavzuni mashq qilish`}
 function quickGo(topics){setupTopic=topics.length===1?topics[0]:null;setupWords=null;cfg.topics=new Set(topics);cfg.st='all';let type=cfg.ex;const p=pool();
  if(type==='blank'&&!p.some(hasEx))type='choice';if(!p.length){toast("Bu mavzuda so'z yo'q");return}if(words().length<4&&type!=='card'&&type!=='type')type='card';start({type})}
 function pool(){if(setupWords){let a=setupWords.map(id=>S.items.get(id)).filter(Boolean);if(cfg.ex==='blank')a=a.filter(hasEx);return a}let a=words();if(cfg.topics.size)a=a.filter(w=>cfg.topics.has(w.topic||'Boshqa'));const f={all:()=>true,due:isDue,new:w=>!w.seen,hard:isHard,star:w=>!!w.star}[cfg.st];a=a.filter(f);if(cfg.ex==='blank')a=a.filter(hasEx);return a}
@@ -1033,7 +1035,7 @@ async function bulk(){const txt=$('#bulkIn').value,top=$('#bulkTop').value.trim(
 
 /* ---------- copy + Al-Qomus ---------- */
 const QOMUS='https://www.al-qomus.uz/';
-const APPV='2026.12.14-2';
+const APPV='2026.12.14-3';
 function copyText(t){const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:-99px;opacity:0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
  try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>fb())}catch(e){}return Promise.resolve(fb())}
 const qomusBtn=(ar,cls='')=>`<a class="${cls}" data-act="qomus" data-w="${esc(String(ar||'').replace(HAR,''))}" href="${QOMUS}" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>Al-Qomus</a>`;
@@ -1172,8 +1174,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   case'tmenu':{const w=words().filter(x=>(x.topic||'Boshqa')===tn).length;sheet(`${shead(esc(tn))}<div class="tmenu" data-t="${esc(tn)}"><button class="mrow" data-act="twords"><svg><use href="#i-list"/></svg><span>So'zlarni ko'rish<small>${w} ta so'z</small></span></button><button class="mrow" data-act="tren"><svg><use href="#i-edit"/></svg><span>Nomini o'zgartirish</span></button><button class="mrow bad" data-act="tdel"><svg><use href="#i-trash"/></svg><span>Mavzuni o'chirish</span></button></div>`,'tmenu');break}
   case'twords':closeSheet();fTop=tn;$('#q').value='';go('lugat');renderList();break;
   case'tren':{const nn=await askText("Mavzu nomi",tn);if(nn&&nn!==tn){ensureTopic(nn);words().filter(w=>(w.topic||'Boshqa')===tn).forEach(w=>put({...w,topic:nn}));if(hash(nn.toLowerCase())!==hash(tn.toLowerCase()))drop('t_'+hash(tn.toLowerCase()));toast('Nomi o\'zgardi',1)}break}
-  case'tdel':{const cnt=words().filter(w=>(w.topic||'Boshqa')===tn).length;const r=cnt?await ask(`«${tn}» o'chirilsinmi?`,`Bu mavzuda ${cnt} ta so'z bor.`,[{t:"So'zlarni «Boshqa»ga o'tkazish",c:'soft',v:1},{t:"So'zlari bilan o'chirish",c:'bad',v:2},{t:'Bekor',c:'line',v:0}]):await ask(`«${tn}» o'chirilsinmi?`,"Mavzu bo'sh.",[{t:"O'chirish",c:'bad',v:1},{t:'Bekor',c:'line',v:0}]);
-   if(!r)break;if(r===1&&cnt)ensureTopic('Boshqa');words().filter(w=>(w.topic||'Boshqa')===tn).forEach(w=>r===2?drop(w.id):put({...w,topic:'Boshqa'}));drop('t_'+hash(tn.toLowerCase()));tsel.delete(tn);break}
+  case'tdel':await deleteTopics([tn]);break;
  }});
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='harakat'){cfg.har=e.target.checked;LS.set('har',cfg.har);schedule()}else if(id==='sKsnd'){cfg.ksnd=e.target.checked;LS.set('ksnd',cfg.ksnd);if(cfg.ksnd){audio();setTimeout(()=>tick('a'),60)}setBody(settingsHTML())}else if(id==='sKvib'){cfg.kvib=e.target.checked;LS.set('kvib',cfg.kvib);if(cfg.kvib)try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}else if(id==='sKpop'){cfg.kpop=e.target.checked;LS.set('kpop',cfg.kpop)}});
 $('#setBtn').onclick=openSettings;
@@ -1194,6 +1195,23 @@ $('#rvBtn').onclick=()=>openReview(listFiltered().map(w=>w.id),rvLabel());
 $('#selAI').onclick=()=>{const ids=[...sel].filter(id=>S.items.has(id));if(!ids.length)return toast("Avval so'zlarni tanlang");openReview(ids,`${ids.length} ta tanlangan so'z`)};
 $('#tselGo').onclick=()=>openSetup(null,[...tsel]);
 $('#tselMode').onclick=()=>{tselMode=!tselMode;tsel.clear();renderHome()};
+$('#tselDel').onclick=()=>deleteTopics([...tsel]);
+/* delete one or several topics; their words go to «Boshqa» or are deleted too */
+async function deleteTopics(list){list=list.filter(Boolean);if(!list.length)return;
+ const one=list.length===1,set=new Set(list),ws=words().filter(w=>set.has(w.topic||'Boshqa')),cnt=ws.length;
+ const title=one?`«${list[0]}» o'chirilsinmi?`:`${list.length} ta mavzu o'chirilsinmi?`;
+ const names=one?'':list.slice(0,4).map(t=>`«${t}»`).join(', ')+(list.length>4?` va yana ${list.length-4} ta`:'')+'. ';
+ const onlyBoshqa=list.every(t=>t==='Boshqa');
+ const r=cnt?await ask(title,`${names}${one?'Bu mavzuda':'Ularda'} ${cnt} ta so'z bor.`,[...(onlyBoshqa?[]:[{t:"So'zlarni «Boshqa»ga o'tkazish",c:'soft',v:1}]),{t:"So'zlari bilan o'chirish",c:'bad',v:2},{t:'Bekor',c:'line',v:0}])
+  :await ask(title,names+(one?"Mavzu bo'sh.":"Mavzular bo'sh."),[{t:"O'chirish",c:'bad',v:1},{t:'Bekor',c:'line',v:0}]);
+ if(!r)return;if(r===1&&cnt)ensureTopic('Boshqa');
+ ws.forEach(w=>r===2?drop(w.id):put({...w,topic:'Boshqa'}));
+ list.forEach(t=>{if(!(r===1&&t==='Boshqa'))drop('t_'+hash(t.toLowerCase()));tsel.delete(t)});
+ if(tselMode&&!tsel.size)tselMode=false;
+ toast(r===2?(cnt?`${list.length} ta mavzu va ${cnt} ta so'z o'chirildi`:`${list.length} ta mavzu o'chirildi`):`${list.length} ta mavzu o'chirildi${cnt?`, so'zlar «Boshqa»da`:''}`,true);renderHome()}
+/* long-press a topic → its actions */
+(()=>{const g=$('#tgrid');g.addEventListener('contextmenu',e=>{const c=e.target.closest('.tc[data-t]');if(!c||tselMode)return;e.preventDefault();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+ const b=document.createElement('button');b.dataset.act='tmenu';b.hidden=true;c.appendChild(b);b.click();b.remove()})})();
 function setAddMode(m){$$('#addSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#add-hand').hidden=m!=='hand';$('#add-ai').hidden=m!=='ai';$('#add-bulk').hidden=m!=='bulk';LS.set('addm',m)}
 setAddMode(LS.get('addm','hand'));
 $('#fAr').addEventListener('input',checkDup);$('#fTop').addEventListener('input',()=>{const v=$('#fTop').value.trim();$$('#topQuick .chip').forEach(c=>c.classList.toggle('on',c.dataset.qt===v))});
