@@ -224,17 +224,17 @@ header.top{height:calc(60px + var(--sat,env(safe-area-inset-top)));padding-top:v
 .stari{width:14px;height:14px;color:#e2a516;fill:currentColor;flex:none}
 .actbar{position:sticky;bottom:calc(86px + var(--sab,env(safe-area-inset-bottom)));z-index:12;margin-top:14px;padding:8px;border-radius:26px;background:light-dark(#151312,#2a2521);color:#fff;box-shadow:0 14px 34px rgb(30 20 10/.3);display:grid;gap:8px;animation:fbu .25s ease-out}
 .actbar .top{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 0 10px;font-weight:600;font-size:14px}.actbar .top .btn{background:rgb(255 255 255/.12);color:#fff;border:0;box-shadow:none}
-.actbar .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.actbar .acts button{border:0;background:rgb(255 255 255/.08);color:#fff;border-radius:18px;min-height:56px;font-size:12px;font-weight:600;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:4px}.actbar .acts button svg{width:19px;height:19px}.actbar .acts .dl{background:rgb(214 69 69/.25);color:#ff9e93}
+.actbar .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px}.actbar .acts button{border:0;background:rgb(255 255 255/.08);color:#fff;border-radius:18px;min-height:56px;font-size:12px;font-weight:600;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:4px}.actbar .acts button svg{width:19px;height:19px}.actbar .acts .dl{background:rgb(214 69 69/.25);color:#ff9e93}
 </style>
 <section id="v-lugat" class="view" hidden>
- <div class="vhead"><h1>Lug'at<span class="cnt" id="lcount"></span></h1><button class="icon" id="selBtn" aria-label="Tanlash" title="Bir nechtasini tanlash"><svg><use href="#i-sel"/></svg></button><button class="icon" id="ioBtn" aria-label="Zaxira nusxa" title="Zaxira nusxa"><svg><use href="#i-save"/></svg></button></div>
+ <div class="vhead"><h1>Lug'at<span class="cnt" id="lcount"></span></h1><button class="icon ai-only" id="rvBtn" aria-label="AI tekshiruv" title="AI bilan tekshirish" hidden><svg><use href="#i-spark"/></svg></button><button class="icon" id="selBtn" aria-label="Tanlash" title="Bir nechtasini tanlash"><svg><use href="#i-sel"/></svg></button><button class="icon" id="ioBtn" aria-label="Zaxira nusxa" title="Zaxira nusxa"><svg><use href="#i-save"/></svg></button></div>
  <p class="note" id="localNote" hidden>Hozircha so'zlar faqat shu qurilmada saqlanmoqda. claude.ai'ga kirgan holda ochsangiz, hisobingizda saqlanadi.</p>
  <div class="tools"><label class="sbox"><svg><use href="#i-search"/></svg><input type="search" id="q" placeholder="Qidirish" autocomplete="off" aria-label="Qidirish"><select id="fSort" aria-label="Tartib"><option value="new">Yangi</option><option value="az">Alifbo</option><option value="hard">Qiyin</option><option value="lvl">Daraja</option></select></label>
   <div class="chips scroll" id="fChips"></div></div>
  <ul class="wlist" id="wlist"></ul>
  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn line sm" id="moreBtn" hidden>Yana ko'rsatish</button></div>
  <div class="actbar" id="selbar" hidden><div class="top"><span id="selN">0 ta tanlandi</span><button class="btn line sm" id="selAll">Hammasi</button></div>
-  <div class="acts"><button id="selPractice"><svg><use href="#i-card"/></svg>Mashq</button><button id="selMove"><svg><use href="#i-folder"/></svg>Mavzu</button><button id="selStar"><svg><use href="#i-star"/></svg>Ajratish</button><button id="selDel" class="dl"><svg><use href="#i-trash"/></svg>O'chirish</button></div></div>
+  <div class="acts"><button id="selPractice"><svg><use href="#i-card"/></svg>Mashq</button><button id="selMove"><svg><use href="#i-folder"/></svg>Mavzu</button><button id="selStar"><svg><use href="#i-star"/></svg>Ajratish</button><button id="selAI" class="ai-only"><svg><use href="#i-spark"/></svg>Tekshir</button><button id="selDel" class="dl"><svg><use href="#i-trash"/></svg>O'chirish</button></div></div>
 </section>
 
 <style>
@@ -380,7 +380,28 @@ details.txt{margin-top:12px}details.txt summary{cursor:pointer;font-weight:600;c
 .xt.on{border-color:var(--dark);background:var(--card);box-shadow:var(--sh)}.xt.on .xi{background:var(--c);color:#fff}.xt:disabled{opacity:.4}
 .tacts{display:flex;gap:6px;margin:4px 0 0;flex-wrap:wrap}
 .shead h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tmenu{display:grid;gap:8px;padding-bottom:6px}.mrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;text-align:start;cursor:pointer}
+.tmenu{display:grid;gap:8px;padding-bottom:6px}
+.lnk{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rvhero{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;margin-bottom:14px;background:radial-gradient(80% 120% at 100% 100%,color-mix(in srgb,var(--glow) 70%,transparent),transparent 70%),color-mix(in srgb,var(--beige) 30%,var(--card))}
+.rvhero .xi{--c:var(--pri);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--pri);color:#fff;flex:none}.rvhero .xi svg{width:22px;height:22px}
+.rvhero b{display:block;font-size:17px}.rvhero small{color:var(--mute);font-size:13px}
+.rvrun{display:grid;justify-items:center;gap:10px;text-align:center;padding:30px 8px 26px}.rvrun b{font-size:17px}.rvrun small{color:var(--mute);font-size:13px}
+.rvbar{width:100%;height:8px;border-radius:9px;background:var(--bg);overflow:hidden}.rvbar i{display:block;height:100%;border-radius:9px;background:var(--pri);transition:width .4s}
+.rvsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 10px;font-size:13.5px;font-weight:600}.rvsum span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;background:var(--bg)}
+.rvsum .good{color:var(--good)}.rvsum svg{width:14px;height:14px}
+.rverr{margin:0 2px 12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);font-size:13.5px}
+.rvc{border-radius:22px;background:var(--bg);padding:6px 14px 14px;margin-bottom:10px;border:1.5px solid transparent;transition:border-color .15s,opacity .15s}
+.rvc.on{border-color:color-mix(in srgb,var(--pri) 55%,transparent);background:var(--card);box-shadow:var(--sh)}.rvc:not(.on){opacity:.75}
+.rvh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:8px 0;font:inherit;color:var(--ink);text-align:start;cursor:pointer}
+.rvck{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:transparent}.rvck svg{width:14px;height:14px}
+.rvc.on .rvck{background:var(--pri);border-color:var(--pri);color:#fff}
+.rvw{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;min-width:0;font-weight:600;font-size:15px}.rvw .ar{font-size:22px;color:var(--arc);order:2}
+.rviss{list-style:none;margin:2px 0 8px;padding:0;display:grid;gap:6px}.rviss li{display:flex;gap:8px;align-items:baseline;font-size:13.5px;line-height:1.45}
+.rvt{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
+.rvt.harakat{background:color-mix(in srgb,#4b607f 18%,transparent);color:color-mix(in srgb,#4b607f 85%,var(--ink))}.rvt.imlo{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.rvt.tarjima{background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--prid)}
+.rvf{display:grid;gap:7px;margin-top:10px}.rvl{font-size:12px;font-weight:600;color:var(--mute);margin-inline-start:2px}
+.rvopts{display:flex;flex-wrap:wrap;gap:6px}.rvopts .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px}.rvopts .chip small{font-size:10.5px;font-weight:700;opacity:.7;margin:0}
+.rvopts .chip{white-space:normal;text-align:start}.rvopts .chip .ar{font-size:19px;line-height:1.3}.rvin{width:100%;min-height:44px}.mrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;text-align:start;cursor:pointer}
 .mrow svg{width:20px;height:20px;color:var(--mute)}.mrow span{display:grid;gap:1px}.mrow small{font-size:12.5px;font-weight:500;color:var(--mute)}.mrow.bad,.mrow.bad svg{color:var(--bad)}.mrow:active{transform:scale(.98)}.tacts .btn{flex:1}
 .wd{position:relative;overflow:hidden;text-align:center;display:grid;gap:2px;padding:30px 16px 18px;border-radius:26px;margin-bottom:12px;background:radial-gradient(70% 90% at 100% 100%,color-mix(in srgb,var(--glow) 70%,transparent),transparent 70%),color-mix(in srgb,var(--beige) 30%,var(--card))}
 .wd .a{font-size:46px;font-weight:700;color:var(--arc);line-height:1.5}.wd .u{font-size:19px;font-weight:600;letter-spacing:-.01em}
@@ -510,7 +531,7 @@ function remote(id,fn){chains[id]=(chains[id]||Promise.resolve()).then(fn).catch
 function push(o){remote(o.id,async()=>{const c={...o};delete c._p;await S.db.doc(S.path+'/'+o.id).set(c);if(S.items.get(o.id)===o){delete o._p;saveLocal()}})}
 function put(o){o._p=true;S.items.set(o.id,o);S.del.delete(o.id);saveLocal();if(S.db)push(o);schedule()}
 function drop(id){S.items.delete(id);S.del.add(id);saveLocal();if(S.db)remote(id,async()=>{await S.db.doc(S.path+'/'+id).delete();S.del.delete(id);saveLocal()});schedule()}
-function setSync(s){S.sync=s;const el=$('#sync');el.className='sd '+s;el.title={ok:"Saqlangan: lug'atingiz hisobingizda",local:"Ma'lumotlar faqat shu qurilmada saqlanmoqda",wait:'Ulanmoqda…',slow:'Sinxronlash kutilmoqda',err:'Saqlashda xato'}[s];el.setAttribute('aria-label',el.title);$('#localNote').hidden=s!=='local'}
+function setSync(s){S.sync=s;const el=$('#sync');el.className='sd '+s;el.title={ok:"Saqlangan: lug'atingiz hisobingizda",local:"Ma'lumotlar faqat shu qurilmada saqlanmoqda",wait:'Ulanmoqda…',slow:'Sinxronlash kutilmoqda',err:'Saqlashda xato'}[s];el.setAttribute('aria-label',el.title);$('#localNote').hidden=s!=='local';if(!window.claude)$('#localNote').innerHTML=`So'zlar shu qurilmada saqlanadi. Yo'qolmasligi uchun vaqti-vaqti bilan <button class="lnk" data-act="io">zaxira nusxa oling</button>.`}
 const C=window.claude&&window.claude.use?window.claude:null;
 (async()=>{
  if(!C){setSync('local');return}
@@ -643,7 +664,7 @@ function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 let SH={kind:null,ref:null};
 function setBody(html){const b=$('#sbody');b.innerHTML=html;b.classList.toggle('hasfoot',!!b.querySelector('.sfoot'));const h=b.querySelector(':scope > .shead'),H=$('#shhead');H.innerHTML='';if(h)H.appendChild(h)}
 function sheet(html,kind,ref){setBody(html);SH={kind,ref};const s=$('#sheet');const was=!s.hidden;s.hidden=false;if(!was){$('#sbody').scrollTop=0;$('#shtop').classList.remove('sc');document.body.style.overflow='hidden';$('.sheet').focus({preventScroll:true})}}
-function closeSheet(){$('#sheet').hidden=true;$('#sbody').innerHTML='';$('#shhead').innerHTML='';SH={kind:null,ref:null};if($('#sess').hidden)document.body.style.overflow=''}
+function closeSheet(){if(SH.kind==='review'&&RV&&RV.ctrl)RV.ctrl.abort();$('#sheet').hidden=true;$('#sbody').innerHTML='';$('#shhead').innerHTML='';SH={kind:null,ref:null};if($('#sess').hidden)document.body.style.overflow=''}
 (()=>{const sh=$('.sheet'),bg=$('#sheet'),body=$('#sbody');let y0=0,dy=0,t0=0,drag=false,cand=false;
  body.addEventListener('scroll',()=>$('#shtop').classList.toggle('sc',body.scrollTop>4),{passive:true});
  const okT=e=>!e.target.closest('input,textarea,select,canvas,.kbd,.chips.scroll,.seg');
@@ -719,7 +740,12 @@ function openSetup(topic,topics,wl){setupTopic=topic||null;setupWords=wl&&wl.len
 
 /* ---------- list ---------- */
 let lim=150,fTop='';
+function listFiltered(){const q=$('#q').value.trim(),qa=normAr(q),qu=normUz(q),so=$('#fSort').value;let a=words();
+ if(fTop==='★')a=a.filter(w=>w.star);else if(fTop)a=a.filter(w=>(w.topic||'Boshqa')===fTop);
+ if(q)a=a.filter(w=>(qa&&normAr(w.ar).includes(qa))||(qu&&normUz(w.uz).includes(qu)));
+ const cmp={new:(x,y)=>(y.ts||0)-(x.ts||0),az:(x,y)=>normAr(x.ar).localeCompare(normAr(y.ar),'ar'),hard:(x,y)=>((y.bad||0)-(y.ok||0))-((x.bad||0)-(x.ok||0)),lvl:(x,y)=>(x.box||0)-(y.box||0)}[so];return a.sort(cmp)}
 function renderList(){const q=$('#q').value.trim(),qa=normAr(q),qu=normUz(q),so=$('#fSort').value;let a=words();const all=a.length;
+ $('#rvBtn').hidden=!AI||!all;
  $('#lcount').textContent=all?`${all} ta`:'';
  const tn=topicNames();if(fTop&&fTop!=='★'&&!tn.includes(fTop))fTop='';
  $('#fChips').innerHTML=all?[['','Hammasi',all],['★','Ajratilgan',a.filter(w=>w.star).length],...tn.map(t=>[t,t,a.filter(w=>(w.topic||'Boshqa')===t).length])].map(([v,n,c])=>`<button class="chip ${fTop===v?'on':''}" data-ft="${esc(v)}">${v&&v!=='★'?`<span class="dot" style="--c:${tcol(v)}"></span>`:''}${esc(n)}<small>${c}</small></button>`).join(''):'';
@@ -745,7 +771,7 @@ function wordHTML(id){const w=S.items.get(id);if(!w)return shead('')+'<p>So\'z o
  <div class="slab"><svg><use href="#i-spark"/></svg>Misollar</div>
  ${hasEx(w)?`<ul class="exl">${w.ex.map(e=>`<li><span class="ar" lang="ar" dir="rtl">${hl(e,w)}</span><span class="uz">${esc(e.uz)}</span></li>`).join('')}</ul>`:`<p class="mute" style="margin:0 4px;font-size:14px">${exQ.includes(w.id)?'<span class="spin"></span> Claude misollar yozmoqda…':"Hali misol yo'q"+(AI?" — pastdagi «Misollar» tugmasini bosing.":'.')}</p>`}
  ${w.note?`<div class="slab"><svg><use href="#i-pen"/></svg>Izoh</div><div class="wnote">${esc(w.note)}</div>`:''}
- <div class="sacts" data-id="${w.id}"><button data-act="edit"><svg><use href="#i-edit"/></svg>Tahrirlash</button>${AI?`<button data-act="genex"><svg><use href="#i-spark"/></svg>${hasEx(w)?'Yangi misol':'Misollar'}</button>`:''}<button data-act="star" class="${w.star?'on':''}"><svg><use href="#i-star"/></svg>${w.star?'Ajratilgan':'Ajratish'}</button><button data-act="del" class="dl"><svg><use href="#i-trash"/></svg>O'chirish</button></div>`}
+ <div class="sacts" data-id="${w.id}"><button data-act="edit"><svg><use href="#i-edit"/></svg>Tahrirlash</button>${AI?`<button data-act="genex"><svg><use href="#i-spark"/></svg>${hasEx(w)?'Yangi misol':'Misollar'}</button>`:''}${AI?`<button data-act="rvone"><svg><use href="#i-spark"/></svg>Tekshirish</button>`:''}<button data-act="star" class="${w.star?'on':''}"><svg><use href="#i-star"/></svg>${w.star?'Ajratilgan':'Ajratish'}</button><button data-act="del" class="dl"><svg><use href="#i-trash"/></svg>O'chirish</button></div>`}
 function renderSelects(){$('#topicList').innerHTML=topicNames().map(t=>`<option value="${esc(t)}">`).join('')}
 function renderRecent(){const a=words().sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,6);$('#recent').innerHTML=a.length?a.map(w=>`<li><span>${esc(w.uz)}</span><span class="r">${exQ.includes(w.id)?'<span class="spin" title="Claude misollar yozmoqda"></span>':''}<span class="ar" lang="ar" dir="rtl">${esc(arv(w.ar))}</span></span></li>`).join(''):'<li class="mute" style="justify-content:center;font-weight:400">Hali hech narsa qo\'shilmagan</li>';
  const cur=$('#fTop').value.trim();$('#topQuick').innerHTML=topicNames().slice(0,10).map(t=>`<button type="button" class="chip ${t===cur?'on':''}" data-qt="${esc(t)}"><span class="dot" style="--c:${tcol(t)}"></span>${esc(t)}</button>`).join('')}
@@ -1004,6 +1030,68 @@ async function bulk(){const txt=$('#bulkIn').value,top=$('#bulkTop').value.trim(
  if(r.half.length){if(!AI){skip+=r.half.length}else{st.innerHTML=`<span class="spin"></span>Claude ${r.half.length} ta so'zni tarjima qilyapti…`;try{const v=await aiJSON(`Translate these Arabic words for an Uzbek learner. Return ONLY JSON: {"words":[{"ar":"","uz":"","topic":""}]} — "ar" the same word, same letters, with FULL harakat, "uz" Uzbek meaning(s) in Latin (max 3, comma-separated), "topic" best fit from ${TOPHINT()} or a short new Uzbek topic name. Words:\n${r.half.join('\n')}`,{},"Claude tarjima qilyapti");(v.words||[]).forEach(x=>x&&x.ar&&x.uz&&add(x.ar,x.uz,x.topic))}catch(e){skip+=r.half.length;toast(aiErr(e))}}}
  st.textContent=`${n} ta qo'shildi${skip?`, ${skip} ta o'tkazib yuborildi`:''}`;if(n)$('#bulkIn').value=''}
 
+/* ---------- AI review of dictionary entries ---------- */
+let RV=null;const RVMAX=300,RVB=30;
+const RVT={harakat:'Harakat',imlo:'Imlo',tarjima:'Tarjima'};
+function rvPrompt(batch,o){return `You are a meticulous Arabic teacher and dictionary editor for Uzbek learners. Review these dictionary entries:
+${JSON.stringify(batch.map(w=>({id:w.id,ar:w.ar,uz:w.uz})))}
+Check:
+${o.har?`- HARAKAT: the Arabic must carry correct and complete vowel marks for its dictionary form (verbs: past tense, 3rd person masculine singular; nouns and adjectives: singular, with tanwin only if the entry already uses case endings). Fix wrong or missing marks. Do not add i'rab beyond the dictionary form.\n`:''}${o.imlo?`- SPELLING: ${SPELL}\n`:''}${o.tr?`- TRANSLATION: the Uzbek meaning must be accurate, natural and short, in Latin script with o' and g'. Fix it if it is wrong, too narrow or misleading, and give up to 3 other good Uzbek equivalents in "alts".\n`:''}Rules: keep the same word — never replace it with a different word. Leave correct entries alone; personal style preferences are not issues. Explanations in Uzbek (Latin), one short sentence each.
+Return ONLY JSON: {"items":[{"id":"","ar":"corrected Arabic (or unchanged)","uz":"corrected Uzbek (or unchanged)","alts":[],"issues":[{"t":"harakat|imlo|tarjima","m":""}]}]}
+Include ONLY entries with at least one real issue. If every entry is correct, return {"items":[]}.`}
+function rvLabel(){const q=$('#q').value.trim();return (fTop==='★'?"Ajratilgan so'zlar":fTop?fTop:"Barcha so'zlar")+(q?` · «${q}»`:'')}
+function openReview(ids,label){ids=ids.filter(id=>S.items.has(id));if(!ids.length)return toast("Tekshirish uchun so'z yo'q");if(!AI)return toast("AI ulanmagan — Sozlamalarda AI serverni ulang");
+ if(RV&&RV.ctrl)RV.ctrl.abort();
+ RV={ids:ids.slice(0,RVMAX),label,over:ids.length>RVMAX,opt:{har:true,imlo:true,tr:true},phase:'setup',res:[],done:0,err:'',ctrl:null};sheet(rvHTML(),'review')}
+function rvChanges(){return RV?RV.res.filter(r=>{const w=S.items.get(r.id);return r.acc&&w&&r.ar.trim()&&r.uz.trim()&&(r.ar.trim()!==w.ar||r.uz.trim()!==w.uz)}):[]}
+function rvCard(r,i){const w=S.items.get(r.id);if(!w)return'';
+ const arO=[...new Set([w.ar,r.sar])],uzO=[...new Set([w.uz,r.suz,...r.alts])];
+ const chip=(f,v,lab)=>`<button class="chip ${(f==='ar'?r.ar:r.uz)===v?'on':''}" data-act="rvpick" data-f="${f}" data-v="${esc(v)}">${lab?`<small>${lab}</small>`:''}<span class="${f==='ar'?'ar':''}"${f==='ar'?' lang="ar" dir="rtl"':''}>${esc(v)}</span></button>`;
+ return `<div class="rvc ${r.acc?'on':''}" data-rid="${i}">
+ <button class="rvh" data-act="rvacc" aria-pressed="${r.acc}"><span class="rvck"><svg><use href="#i-check"/></svg></span><span class="rvw"><span class="ar" lang="ar" dir="rtl">${esc(w.ar)}</span><span>${esc(w.uz)}</span></span></button>
+ ${r.issues.length?`<ul class="rviss">${r.issues.map(x=>`<li><span class="rvt ${RVT[x.t]?x.t:''}">${RVT[x.t]||'Izoh'}</span><span>${esc(x.m)}</span></li>`).join('')}</ul>`:''}
+ ${arO.length>1?`<div class="rvf"><span class="rvl">Arabcha</span><div class="rvopts">${chip('ar',w.ar,'Asl')}${chip('ar',r.sar,'Taklif')}</div><input class="rvin arin" data-f="ar" lang="ar" dir="rtl" value="${esc(r.ar)}" aria-label="Arabcha"></div>`:''}
+ ${uzO.length>1?`<div class="rvf"><span class="rvl">Tarjima</span><div class="rvopts">${uzO.map((v,j)=>chip('uz',v,v===w.uz?'Asl':v===r.suz?'Taklif':'')).join('')}</div><input class="rvin" data-f="uz" value="${esc(r.uz)}" aria-label="Tarjima"></div>`:''}
+ </div>`}
+function rvFoot(){const n=rvChanges().length;return RV.res.length?`<button class="btn big full" data-act="rvsave" ${n?'':'disabled'}>${n?`${n} ta o'zgarishni saqlash`:"Saqlanadigan o'zgarish yo'q"}</button>`:`<button class="btn big full" data-act="close">Yopish</button>`}
+function rvHTML(){const R=RV,n=R.ids.length;
+ if(R.phase==='setup'){const o=R.opt,any=o.har||o.imlo||o.tr,tg=(k,t,d)=>`<label class="sw"><input type="checkbox" data-rvo="${k}" ${o[k]?'checked':''}><span>${t}<small>${d}</small></span></label>`;
+  return `${shead('AI tekshiruv')}<div class="rvhero"><span class="xi"><svg><use href="#i-spark"/></svg></span><span><b>${n} ta so'z</b><small>${esc(R.label)}</small></span></div>
+  ${R.over?`<p class="mute" style="font-size:13px;margin:0 4px 10px">Bir martada ko'pi bilan ${RVMAX} ta so'z tekshiriladi.</p>`:''}
+  <div class="stl">Nimani tekshirsin</div><div class="sgrp">${tg('har','Harakatlar',"Unli belgilar to'g'ri va to'liqmi")}${tg('imlo','Imlo',"Harflar, nuqtalar, hamza, ة va ه")}${tg('tr','Tarjima',"O'zbekcha ma'no aniq va tabiiymi")}</div>
+  <p class="mute" style="font-size:13px;margin:4px 4px 0;line-height:1.45">Claude faqat taklif beradi. Siz tasdiqlamaguningizcha hech narsa o'zgarmaydi.</p>
+  <div class="sfoot"><button class="btn big full" data-act="rvgo" ${any?'':'disabled'}>Tekshirishni boshlash</button></div>`}
+ if(R.phase==='run'){const pc=n?Math.round(R.done/n*100):0;
+  return `${shead('AI tekshiruv')}<div class="rvrun"><span class="spin"></span><b>${R.done} / ${n} so'z tekshirildi</b><div class="rvbar"><i style="width:${Math.max(4,pc)}%"></i></div><small>${R.res.length?`${R.res.length} ta taklif topildi`:'Claude so\'zlarni ko\'rib chiqmoqda…'}</small></div>
+  <div class="sfoot"><button class="btn line big full" data-act="rvstop">To'xtatish</button></div>`}
+ const ok=Math.max(0,R.done-R.res.length);
+ return `${shead(R.res.length?'Takliflar':'AI tekshiruv')}
+ <div class="rvsum">${ok?`<span class="good"><svg><use href="#i-check"/></svg>${ok} ta to'g'ri</span>`:''}${R.res.length?`<span>${R.res.length} ta taklif</span>`:''}${R.done<n?`<span class="mute">${n-R.done} ta tekshirilmadi</span>`:''}</div>
+ ${R.err?`<p class="rverr">${esc(R.err)}</p>`:''}
+ ${R.res.length?`<p class="mute" style="font-size:13px;margin:0 4px 12px;line-height:1.45">Variantni tanlang yoki o'zingiz tahrirlang. Belgilanmagan so'zlar o'zgarmaydi.</p>${R.res.map(rvCard).join('')}`:R.done&&!R.err?`<div class="empty" style="padding:26px 10px"><b style="color:var(--ink)">Hammasi to'g'ri</b><span>Claude xato topmadi</span></div>`:''}
+ <div class="sfoot" id="rvFoot">${rvFoot()}</div>`}
+function rvRender(){if(RV&&SH.kind==='review'){const sc=$('#sbody').scrollTop;setBody(rvHTML());$('#sbody').scrollTop=sc}}
+async function runReview(){const R=RV;if(!R)return;R.phase='run';R.ctrl=new AbortController();R.res=[];R.done=0;R.err='';rvRender();
+ try{for(let i=0;i<R.ids.length;i+=RVB){if(RV!==R||R.ctrl.signal.aborted)break;
+   const batch=R.ids.slice(i,i+RVB).map(id=>S.items.get(id)).filter(Boolean);
+   const v=await aiJSON(rvPrompt(batch,R.opt),{modelTier:'complex',signal:R.ctrl.signal},'Claude tekshirmoqda…');
+   const map=new Map(batch.map(w=>[String(w.id),w])),seen=new Set();
+   for(const it of (v&&Array.isArray(v.items))?v.items:[]){const w=map.get(String(it&&it.id));if(!w||seen.has(w.id))continue;seen.add(w.id);
+    let ar=String(it.ar||'').trim()||w.ar,uz=String(it.uz||'').trim()||w.uz;
+    if(!(R.opt.har||R.opt.imlo)||!/[؀-ۿ]/.test(ar))ar=w.ar;if(!R.opt.tr)uz=w.uz;
+    const alts=R.opt.tr?[...new Set((Array.isArray(it.alts)?it.alts:[]).map(x=>String(x||'').trim()).filter(x=>x&&x!==uz&&x!==w.uz))].slice(0,3):[];
+    const issues=(Array.isArray(it.issues)?it.issues:[]).map(x=>({t:String((x&&x.t)||'').toLowerCase().trim(),m:String((x&&x.m)||'').trim()})).filter(x=>x.m).slice(0,4);
+    if(ar===w.ar&&uz===w.uz&&!alts.length&&!issues.length)continue;
+    R.res.push({id:w.id,sar:ar,suz:uz,ar,uz,alts,issues,acc:ar!==w.ar||uz!==w.uz})}
+   R.done=Math.min(R.ids.length,i+RVB);rvRender()}
+ }catch(e){if(!R.ctrl.signal.aborted)R.err=aiErr(e)}
+ R.phase='res';R.ctrl=null;rvRender()}
+document.addEventListener('input',e=>{const t=e.target;if(!RV||SH.kind!=='review')return;
+ if(t.matches('.rvin')){const c=t.closest('[data-rid]'),r=RV.res[+c.dataset.rid],f=t.dataset.f;if(!r)return;r[f]=t.value;
+  c.querySelectorAll(`[data-act=rvpick][data-f=${f}]`).forEach(b=>b.classList.toggle('on',b.dataset.v===t.value));
+  if(!r.acc){r.acc=true;c.classList.add('on');c.querySelector('.rvh').setAttribute('aria-pressed','true')}$('#rvFoot').innerHTML=rvFoot()}});
+document.addEventListener('change',e=>{const t=e.target;if(RV&&SH.kind==='review'&&t.dataset.rvo){RV.opt[t.dataset.rvo]=t.checked;const o=RV.opt;$('[data-act=rvgo]').disabled=!(o.har||o.imlo||o.tr)}});
+
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.id==='sheet'){closeSheet();cancelAsk();return}
@@ -1032,6 +1120,12 @@ document.addEventListener('click',async e=>{const t=e.target;
  switch(act){
   case'close':closeSheet();cancelAsk();break;
   case'io':openIO();break;
+  case'rvone':openReview([id],"Bitta so'z");break;
+  case'rvgo':runReview();break;
+  case'rvstop':if(RV&&RV.ctrl)RV.ctrl.abort();break;
+  case'rvacc':{const c=a.closest('[data-rid]'),r=RV&&RV.res[+c.dataset.rid];if(r){r.acc=!r.acc;c.classList.toggle('on',r.acc);a.setAttribute('aria-pressed',r.acc);$('#rvFoot').innerHTML=rvFoot()}break}
+  case'rvpick':{const c=a.closest('[data-rid]'),r=RV&&RV.res[+c.dataset.rid],f=a.dataset.f;if(r){r[f]=a.dataset.v;r.acc=true;const sc=$('#sbody').scrollTop;rvRender();$('#sbody').scrollTop=sc}break}
+  case'rvsave':{const ch=rvChanges();for(const r of ch){const w=S.items.get(r.id);if(w)put({...w,ar:r.ar.trim(),uz:r.uz.trim()})}RV=null;closeSheet();toast(`${ch.length} ta so'z yangilandi`,true);break}
   case'install':doInstall();break;
   case'insthide':LS.set('instHide',Date.now());instUI();break;
   case'wksave':{const u=wkBase($('#wkUrl').value),c=$('#wkCode').value.trim(),m=$('#wkMsg');if(!u||!c){m.textContent="Manzil va kodni kiriting";m.style.color='var(--bad)';break}
@@ -1086,6 +1180,8 @@ $('#sbody').addEventListener('click',async e=>{const b=e.target.closest('[data-m
 $('#selPractice').onclick=()=>{const ids=[...sel].filter(id=>S.items.has(id));if(!ids.length)return toast("Avval so'zlarni tanlang");openSetup(null,[],ids)};
 $('#selDel').onclick=async()=>{if(!sel.size)return toast("Avval so'zlarni tanlang");if(await ask("O'chirilsinmi?",`${sel.size} ta so'z o'chiriladi.`,[{t:"O'chirish",c:'bad',v:1},{t:'Bekor',c:'line',v:0}])){sel.forEach(drop);sel.clear();renderSel()}};
 $('#ioBtn').onclick=openIO;
+$('#rvBtn').onclick=()=>openReview(listFiltered().map(w=>w.id),rvLabel());
+$('#selAI').onclick=()=>{const ids=[...sel].filter(id=>S.items.has(id));if(!ids.length)return toast("Avval so'zlarni tanlang");openReview(ids,`${ids.length} ta tanlangan so'z`)};
 $('#tselGo').onclick=()=>openSetup(null,[...tsel]);
 $('#tselMode').onclick=()=>{tselMode=!tselMode;tsel.clear();renderHome()};
 function setAddMode(m){$$('#addSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#add-hand').hidden=m!=='hand';$('#add-ai').hidden=m!=='ai';$('#add-bulk').hidden=m!=='bulk';LS.set('addm',m)}
