@@ -1,5 +1,5 @@
 // Istizkor — offline support. Bump VERSION when the list of shell files changes.
-const VERSION = 'istizkor-v1';
+const VERSION = 'istizkor-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -22,7 +22,8 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);
       try {
-        const res = await Promise.race([fetch(req), timeout(4000)]);
+        // revalidate with the server every time (GitHub Pages lets browsers cache pages for 10 minutes)
+        const res = await Promise.race([fetch(req, { cache: 'no-cache' }), timeout(5000)]);
         if (res && res.ok) cache.put('./index.html', res.clone());
         return res;
       } catch {

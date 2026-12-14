@@ -567,7 +567,7 @@ function workerAI(url,code){const base=wkBase(url);
  async function call(prompt,opts={},asJson){
   const images=[];for(const b of opts.images||[])images.push({mime:b.type||'image/jpeg',data:await b64(b)});
   const stream=!!opts.onText&&!asJson;let r;
-  try{r=await fetch(base+'/ai',{method:'POST',headers:{'Content-Type':'application/json','X-Access-Code':code},body:JSON.stringify({prompt,images,tier:opts.modelTier==='complex'?'complex':'simple',json:!!asJson,stream}),signal:opts.signal})}
+  try{r=await fetch(base+'/ai',{method:'POST',headers:{'Content-Type':'application/json','X-Access-Code':code},body:JSON.stringify({prompt,images,tier:opts.modelTier==='complex'?'complex':'simple',json:!!asJson,stream,maxTokens:opts.modelTier==='complex'?16384:8192}),signal:opts.signal})}
   catch(e){if(opts.signal&&opts.signal.aborted)throw e;throw{code:'network',message:"AI serveriga ulanib bo'lmadi — internetni tekshiring"}}
   if(!r.ok){let e={};try{e=(await r.json()).error||{}}catch(_){}throw{code:e.code||'http_'+r.status,message:e.message||('Server xatosi '+r.status)}}
   if(!stream){const d=await r.json();return{text:d.text||'',truncated:!!d.truncated}}
@@ -925,7 +925,7 @@ function settingsHTML(){const sy={ok:['var(--good)',"Hisobingizda saqlanmoqda"],
  <label class="fld"><span>Kirish kodi</span><input type="password" id="wkCode" value="${esc(WK.code)}" placeholder="Worker'dagi ACCESS_CODE" autocomplete="off"></label>
  <div style="display:flex;gap:8px"><button class="btn full" data-act="wksave">${WK.url?'Saqlash va tekshirish':'Ulash'}</button>${WK.url?'<button class="btn line" data-act="wkoff" style="flex:none">Uzish</button>':''}</div>
  <p class="mute" id="wkMsg" style="font-size:12.5px;margin:10px 4px 2px">Rasmdan so'z ajratish va misollar shu server orqali ishlaydi. Manzil va kod faqat shu qurilmada saqlanadi, Gemini kaliti esa serverda turadi.</p></div>`}
- <button class="btn line full" data-act="io"><svg><use href="#i-save"/></svg>Zaxira nusxa / import</button>`}
+ <button class="btn line full" data-act="io"><svg><use href="#i-save"/></svg>Zaxira nusxa / import</button><p class="mute" style="text-align:center;font-size:12px;margin:14px 0 0">Istizkor · versiya ${APPV}</p>`}
 function openSettings(){sheet(settingsHTML(),'settings')}
 function openIO(){const data=JSON.stringify({app:'lugat',v:1,words:words().map(w=>({ar:w.ar,uz:w.uz,topic:w.topic,note:w.note||'',ex:w.ex||[]}))});
  sheet(`${shead('Zaxira nusxa')}<p class="mute" style="margin:0 0 10px;font-size:14px">Nusxalab, xavfsiz joyda saqlang. Qaytarish uchun shu matnni yoki «arabcha - o'zbekcha» qatorlarini pastga joylang.</p>
@@ -1033,12 +1033,13 @@ async function bulk(){const txt=$('#bulkIn').value,top=$('#bulkTop').value.trim(
 
 /* ---------- copy + Al-Qomus ---------- */
 const QOMUS='https://www.al-qomus.uz/';
+const APPV='2026.12.14-2';
 function copyText(t){const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:-99px;opacity:0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
  try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>fb())}catch(e){}return Promise.resolve(fb())}
 const qomusBtn=(ar,cls='')=>`<a class="${cls}" data-act="qomus" data-w="${esc(String(ar||'').replace(HAR,''))}" href="${QOMUS}" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>Al-Qomus</a>`;
 
 /* ---------- AI review of dictionary entries ---------- */
-let RV=null;const RVMAX=300,RVB=30;
+let RV=null;const RVMAX=300,RVB=20;
 const RVT={harakat:'Harakat',imlo:'Imlo',tarjima:'Tarjima'};
 function rvPrompt(batch,o){return `You are a meticulous Arabic teacher and dictionary editor for Uzbek learners. Review these dictionary entries:
 ${JSON.stringify(batch.map(w=>({id:w.id,ar:w.ar,uz:w.uz})))}
