@@ -399,7 +399,7 @@ details.txt{margin-top:12px}details.txt summary{cursor:pointer;font-weight:600;c
 .rviss{list-style:none;margin:2px 0 8px;padding:0;display:grid;gap:6px}.rviss li{display:flex;gap:8px;align-items:baseline;font-size:13.5px;line-height:1.45}
 .rvt{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
 .rvt.harakat{background:color-mix(in srgb,#4b607f 18%,transparent);color:color-mix(in srgb,#4b607f 85%,var(--ink))}.rvt.imlo{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.rvt.tarjima{background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--prid)}
-.rvf{display:grid;gap:7px;margin-top:10px}.rvl{font-size:12px;font-weight:600;color:var(--mute);margin-inline-start:2px}
+.rvf{display:grid;gap:7px;margin-top:10px}.rvq{display:flex;margin:-2px 0 8px 36px}.rvq .chip{text-decoration:none;color:var(--ink);font-size:12.5px;min-height:30px;padding:3px 11px}.rvq svg{width:14px;height:14px;color:var(--prid)}.rvl{font-size:12px;font-weight:600;color:var(--mute);margin-inline-start:2px}
 .rvopts{display:flex;flex-wrap:wrap;gap:6px}.rvopts .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px}.rvopts .chip small{font-size:10.5px;font-weight:700;opacity:.7;margin:0}
 .rvopts .chip{white-space:normal;text-align:start}.rvopts .chip .ar{font-size:19px;line-height:1.3}.rvin{width:100%;min-height:44px}.mrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;text-align:start;cursor:pointer}
 .mrow svg{width:20px;height:20px;color:var(--mute)}.mrow span{display:grid;gap:1px}.mrow small{font-size:12.5px;font-weight:500;color:var(--mute)}.mrow.bad,.mrow.bad svg{color:var(--bad)}.mrow:active{transform:scale(.98)}.tacts .btn{flex:1}
@@ -410,6 +410,7 @@ details.txt{margin-top:12px}details.txt summary{cursor:pointer;font-weight:600;c
 .slab{font-size:13px;font-weight:600;color:var(--mute);margin:16px 4px 8px;display:flex;align-items:center;gap:6px}.slab svg{width:14px;height:14px;color:var(--pri)}
 .exl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.exl li{display:grid;gap:2px;padding:12px 15px;border-radius:18px;background:var(--bg)}.exl .ar{font-size:19px;text-align:end}.exl .uz{color:var(--mute);font-size:13.5px}.exl mark{background:transparent;color:var(--prid);font-weight:700}
 .wnote{font-size:13.5px;line-height:1.5;color:var(--ink);white-space:pre-line;background:var(--bg);padding:12px 15px;border-radius:18px}
+.sacts a{border:0;background:var(--bg);color:var(--ink);border-radius:18px;min-height:66px;font-size:12px;font-weight:600;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:5px;text-decoration:none}.sacts a svg{width:21px;height:21px;color:var(--prid);fill:none}
 .sacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin-top:18px}.sacts button{border:0;background:var(--bg);color:var(--ink);border-radius:18px;min-height:66px;font-size:12px;font-weight:600;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:5px}.sacts svg{width:21px;height:21px;color:var(--prid);fill:none}.sacts .dl,.sacts .dl svg{color:var(--bad)}.sacts .on svg{fill:currentColor;color:#e2a516}
 .exed{display:grid;gap:6px;padding:10px;border-radius:20px;background:var(--bg);margin-bottom:8px}.exed input{background:var(--card)}
 .askp{margin:0 4px 18px;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 75%,var(--bg))}
@@ -771,7 +772,7 @@ function wordHTML(id){const w=S.items.get(id);if(!w)return shead('')+'<p>So\'z o
  <div class="slab"><svg><use href="#i-spark"/></svg>Misollar</div>
  ${hasEx(w)?`<ul class="exl">${w.ex.map(e=>`<li><span class="ar" lang="ar" dir="rtl">${hl(e,w)}</span><span class="uz">${esc(e.uz)}</span></li>`).join('')}</ul>`:`<p class="mute" style="margin:0 4px;font-size:14px">${exQ.includes(w.id)?'<span class="spin"></span> Claude misollar yozmoqda…':"Hali misol yo'q"+(AI?" — pastdagi «Misollar» tugmasini bosing.":'.')}</p>`}
  ${w.note?`<div class="slab"><svg><use href="#i-pen"/></svg>Izoh</div><div class="wnote">${esc(w.note)}</div>`:''}
- <div class="sacts" data-id="${w.id}"><button data-act="edit"><svg><use href="#i-edit"/></svg>Tahrirlash</button>${AI?`<button data-act="genex"><svg><use href="#i-spark"/></svg>${hasEx(w)?'Yangi misol':'Misollar'}</button>`:''}${AI?`<button data-act="rvone"><svg><use href="#i-spark"/></svg>Tekshirish</button>`:''}<button data-act="star" class="${w.star?'on':''}"><svg><use href="#i-star"/></svg>${w.star?'Ajratilgan':'Ajratish'}</button><button data-act="del" class="dl"><svg><use href="#i-trash"/></svg>O'chirish</button></div>`}
+ <div class="sacts" data-id="${w.id}"><button data-act="edit"><svg><use href="#i-edit"/></svg>Tahrirlash</button>${AI?`<button data-act="genex"><svg><use href="#i-spark"/></svg>${hasEx(w)?'Yangi misol':'Misollar'}</button>`:''}${AI?`<button data-act="rvone"><svg><use href="#i-spark"/></svg>Tekshirish</button>`:''}${qomusBtn(w.ar)}<button data-act="star" class="${w.star?'on':''}"><svg><use href="#i-star"/></svg>${w.star?'Ajratilgan':'Ajratish'}</button><button data-act="del" class="dl"><svg><use href="#i-trash"/></svg>O'chirish</button></div>`}
 function renderSelects(){$('#topicList').innerHTML=topicNames().map(t=>`<option value="${esc(t)}">`).join('')}
 function renderRecent(){const a=words().sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,6);$('#recent').innerHTML=a.length?a.map(w=>`<li><span>${esc(w.uz)}</span><span class="r">${exQ.includes(w.id)?'<span class="spin" title="Claude misollar yozmoqda"></span>':''}<span class="ar" lang="ar" dir="rtl">${esc(arv(w.ar))}</span></span></li>`).join(''):'<li class="mute" style="justify-content:center;font-weight:400">Hali hech narsa qo\'shilmagan</li>';
  const cur=$('#fTop').value.trim();$('#topQuick').innerHTML=topicNames().slice(0,10).map(t=>`<button type="button" class="chip ${t===cur?'on':''}" data-qt="${esc(t)}"><span class="dot" style="--c:${tcol(t)}"></span>${esc(t)}</button>`).join('')}
@@ -1030,6 +1031,12 @@ async function bulk(){const txt=$('#bulkIn').value,top=$('#bulkTop').value.trim(
  if(r.half.length){if(!AI){skip+=r.half.length}else{st.innerHTML=`<span class="spin"></span>Claude ${r.half.length} ta so'zni tarjima qilyapti…`;try{const v=await aiJSON(`Translate these Arabic words for an Uzbek learner. Return ONLY JSON: {"words":[{"ar":"","uz":"","topic":""}]} — "ar" the same word, same letters, with FULL harakat, "uz" Uzbek meaning(s) in Latin (max 3, comma-separated), "topic" best fit from ${TOPHINT()} or a short new Uzbek topic name. Words:\n${r.half.join('\n')}`,{},"Claude tarjima qilyapti");(v.words||[]).forEach(x=>x&&x.ar&&x.uz&&add(x.ar,x.uz,x.topic))}catch(e){skip+=r.half.length;toast(aiErr(e))}}}
  st.textContent=`${n} ta qo'shildi${skip?`, ${skip} ta o'tkazib yuborildi`:''}`;if(n)$('#bulkIn').value=''}
 
+/* ---------- copy + Al-Qomus ---------- */
+const QOMUS='https://www.al-qomus.uz/';
+function copyText(t){const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:-99px;opacity:0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
+ try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>fb())}catch(e){}return Promise.resolve(fb())}
+const qomusBtn=(ar,cls='')=>`<a class="${cls}" data-act="qomus" data-w="${esc(String(ar||'').replace(HAR,''))}" href="${QOMUS}" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>Al-Qomus</a>`;
+
 /* ---------- AI review of dictionary entries ---------- */
 let RV=null;const RVMAX=300,RVB=30;
 const RVT={harakat:'Harakat',imlo:'Imlo',tarjima:'Tarjima'};
@@ -1049,6 +1056,7 @@ function rvCard(r,i){const w=S.items.get(r.id);if(!w)return'';
  const chip=(f,v,lab)=>`<button class="chip ${(f==='ar'?r.ar:r.uz)===v?'on':''}" data-act="rvpick" data-f="${f}" data-v="${esc(v)}">${lab?`<small>${lab}</small>`:''}<span class="${f==='ar'?'ar':''}"${f==='ar'?' lang="ar" dir="rtl"':''}>${esc(v)}</span></button>`;
  return `<div class="rvc ${r.acc?'on':''}" data-rid="${i}">
  <button class="rvh" data-act="rvacc" aria-pressed="${r.acc}"><span class="rvck"><svg><use href="#i-check"/></svg></span><span class="rvw"><span class="ar" lang="ar" dir="rtl">${esc(w.ar)}</span><span>${esc(w.uz)}</span></span></button>
+ <div class="rvq">${qomusBtn(w.ar,'chip')}</div>
  ${r.issues.length?`<ul class="rviss">${r.issues.map(x=>`<li><span class="rvt ${RVT[x.t]?x.t:''}">${RVT[x.t]||'Izoh'}</span><span>${esc(x.m)}</span></li>`).join('')}</ul>`:''}
  ${arO.length>1?`<div class="rvf"><span class="rvl">Arabcha</span><div class="rvopts">${chip('ar',w.ar,'Asl')}${chip('ar',r.sar,'Taklif')}</div><input class="rvin arin" data-f="ar" lang="ar" dir="rtl" value="${esc(r.ar)}" aria-label="Arabcha"></div>`:''}
  ${uzO.length>1?`<div class="rvf"><span class="rvl">Tarjima</span><div class="rvopts">${uzO.map((v,j)=>chip('uz',v,v===w.uz?'Asl':v===r.suz?'Taklif':'')).join('')}</div><input class="rvin" data-f="uz" value="${esc(r.uz)}" aria-label="Tarjima"></div>`:''}
@@ -1120,6 +1128,7 @@ document.addEventListener('click',async e=>{const t=e.target;
  switch(act){
   case'close':closeSheet();cancelAsk();break;
   case'io':openIO();break;
+  case'qomus':{const w=a.dataset.w||'';copyText(w).then(ok=>toast(ok?`«${w}» nusxalandi — saytdagi qidiruvga joylang`:"Nusxalab bo'lmadi — so'zni qo'lda kiriting",true));break}
   case'rvone':openReview([id],"Bitta so'z");break;
   case'rvgo':runReview();break;
   case'rvstop':if(RV&&RV.ctrl)RV.ctrl.abort();break;
@@ -1149,7 +1158,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   case'exrm':syncEdEx();edEx.splice(+a.dataset.i,1);drawEdEx();break;
   case'exai':{syncEdEx();const st=$('#edSt');st.innerHTML='<span class="spin"></span>';const w={...S.items.get(SH.ref),ar:$('#eAr').value,uz:$('#eUz').value};
    try{const v=await aiJSON(exPrompt(w),{},'Claude misol yozmoqda');const nx=(v.examples||[]).filter(x=>x&&x.ar).map(x=>({ar:String(x.ar),uz:String(x.uz||''),w:String(x.w||'')}));edEx.push(...nx);if($('#eNote')&&!$('#eNote').value.trim()&&v.note)$('#eNote').value=v.note;if($('#edExList'))drawEdEx();if($('#edSt'))$('#edSt').textContent=''}catch(err){if($('#edSt'))$('#edSt').textContent=aiErr(err)}break}
-  case'copy':try{await navigator.clipboard.writeText($('#ioOut').value);toast('Nusxalandi',1)}catch(err){$('#ioOut').select();toast("Matnni belgilab nusxalang")}break;
+  case'copy':if(await copyText($('#ioOut').value))toast('Nusxalandi',1);else{$('#ioOut').select();toast("Matnni belgilab nusxalang")}break;
   case'import':doImport($('#ioIn').value);break;
   case'imrm':URL.revokeObjectURL(imgs[+a.dataset.i].u);imgs.splice(+a.dataset.i,1);drawThumbs();break;
   case'imrot':{const i=+a.dataset.i;await replaceImg(i,rotCanvas(await toCanvas(imgs[i].b),1));break}
