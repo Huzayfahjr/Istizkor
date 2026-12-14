@@ -195,15 +195,16 @@ header.top{height:calc(60px + var(--sat,env(safe-area-inset-top)));padding-top:v
 </style>
 <main class="app">
 <section id="v-asosiy" class="view">
- <div class="hhead"><div><small id="gHi">Xayrli kun</small><h1>Mavzular</h1></div><div class="acts"><button class="btn line" id="tselMode">Tanlash</button></div></div>
+ <div class="hhead"><div><small id="gHi">Xayrli kun</small><h1 id="hTitle">Natijalar</h1></div></div>
  <div class="instbar" id="instBar" hidden><img src="icons/icon-192.png" alt=""><div><b>Ilova qilib o'rnating</b><small>Bosh ekrandan, to'liq ekranda ochiladi</small></div><button class="btn" data-act="install">O'rnatish</button><button class="x" data-act="insthide" aria-label="Yopish"><svg><use href="#i-x"/></svg></button></div>
  <div class="plan homeplan" id="plan" hidden></div>
  <div class="rev" id="rev" hidden></div>
+ <div class="stats3" id="stats3" hidden></div>
+ <div class="sech" id="tHead" hidden><h2>Mavzular</h2><button class="btn line" id="tselMode">Tanlash</button></div>
+ <div class="bksug" id="bkSug" hidden></div>
  <p class="tgl" id="tgl" hidden><svg><use href="#i-play"/></svg><span></span></p>
  <ul class="tg" id="tgrid"></ul>
- <div class="actbar tselbar" id="tsel" hidden><div class="tselrow"><button class="btn big full acc" id="tselGo">Tanlanganlarni mashq qilish</button><button class="tdelb" id="tselDel" aria-label="Tanlangan mavzularni o'chirish" title="O'chirish"><svg><use href="#i-trash"/></svg></button></div></div>
- <div class="sec" id="statsSec" style="margin-top:26px"><span>Natijalar</span></div>
- <div class="stats3" id="stats3" style="margin-top:0"></div>
+ <div class="actbar tselbar" id="tsel" hidden><div class="tselrow"><button class="btn big full acc" id="tselGo">Tanlanganlarni mashq qilish</button><button class="tdelb bkb" id="tselBook" aria-label="Kitobga joylash" title="Kitobga joylash"><svg><use href="#i-folder"/></svg></button><button class="tdelb" id="tselDel" aria-label="Tanlangan mavzularni o'chirish" title="O'chirish"><svg><use href="#i-trash"/></svg></button></div></div>
  <div class="tip2" id="tip2" hidden></div>
 </section>
 
@@ -381,7 +382,29 @@ details.txt{margin-top:12px}details.txt summary{cursor:pointer;font-weight:600;c
 .tacts{display:flex;gap:6px;margin:4px 0 0;flex-wrap:wrap}
 .shead h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tmenu{display:grid;gap:8px;padding-bottom:6px}
-.tselrow{display:flex;gap:8px}.tselrow .btn{flex:1}.tdelb{flex:none;width:56px;border:0;border-radius:20px;background:color-mix(in srgb,var(--bad) 22%,transparent);color:#ff8a7a;display:grid;place-items:center;cursor:pointer}.tdelb svg{width:22px;height:22px}.tdelb:active{transform:scale(.95)}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 2px 10px}.sech h2{font-size:22px;font-weight:700;letter-spacing:-.025em}.sech .btn{min-height:38px;padding:6px 13px;font-size:13.5px}.sech .btn.on{background:var(--dark);color:var(--ondark)}
+#stats3{margin-top:12px}
+.bk{list-style:none;background:var(--card);border-radius:26px;box-shadow:var(--sh);border:1.5px solid transparent;transition:border-color .15s}
+.bkh{display:flex;align-items:center}.bkh .open{flex:1;min-width:0;border:0;background:none;text-align:start;padding:12px 6px 12px 12px;display:flex;align-items:center;gap:14px;cursor:pointer;font:inherit;color:inherit;border-radius:24px}
+.bkh .av{position:relative;width:54px;height:54px;flex:none}.bkh .av svg{position:absolute;inset:0;width:100%;height:100%}
+.bkh .av .tav{position:absolute;inset:7px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,var(--card));color:color-mix(in srgb,var(--c) 85%,var(--ink))}.bkh .av .tav svg{position:static;width:20px;height:20px}
+.bkh .tx{flex:1;min-width:0;display:grid;gap:2px}.bkh .nm{font-size:16.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bkh .mt{font-size:13px;color:var(--mute)}.bkh .mt .pc{color:var(--ink);font-weight:600}.bkh .mt .due{color:var(--prid);font-weight:600}
+.bkh .chev{width:18px;height:18px;flex:none;color:var(--mute);transition:transform .2s;transform:rotate(90deg)}.bk:not(.open) .chev{transform:rotate(0)}
+.bkh .go{flex:none;margin-inline-end:10px;width:46px;height:46px;border-radius:50%;border:0;background:color-mix(in srgb,var(--c) 15%,var(--card));color:color-mix(in srgb,var(--c) 88%,var(--ink));display:grid;place-items:center;cursor:pointer}.bkh .go svg{width:17px;height:17px;margin-inline-start:2px}.bkh .go:active{transform:scale(.9)}
+.bkh .ck{flex:none;margin-inline-end:16px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;color:transparent}.bkh .ck svg{width:14px;height:14px}
+.bk.sel{border-color:var(--pri)}.bk.sel .bkh .ck{background:var(--pri);border-color:var(--pri);color:#fff}.bk.part .bkh .ck{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 30%,var(--card))}
+.bkl{list-style:none;margin:0;padding:0 8px 8px;display:grid;gap:6px}.bkl .tc{box-shadow:none;background:var(--bg);border-radius:20px}.bkl .tc .open{padding:8px 6px 8px 8px}.bkl .tc .av{width:44px;height:44px}.bkl .tc .go{width:40px;height:40px;margin-inline-end:8px}.bkl .tc .nm{font-size:15px}
+.bkl .tc.sel{background:color-mix(in srgb,var(--pris) 55%,var(--card))}
+.bksug{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 12px;border-radius:22px;margin-bottom:10px;background:color-mix(in srgb,var(--pris) 45%,var(--card));border:1px dashed color-mix(in srgb,var(--pri) 45%,transparent)}
+.bksug .xi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--pri);color:#fff;flex:none}.bksug .xi svg{width:19px;height:19px}.bksug .tx{flex:1;min-width:0;line-height:1.3}.bksug b{display:block;font-size:14.5px}.bksug small{color:var(--mute);font-size:12.5px}
+.bksug .btn{flex:none}.bksug .x{flex:none;width:30px;height:30px;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.bksug .x svg{width:15px;height:15px}
+.mrow.cur{outline:1.5px solid var(--pri)}.mrow .ok{margin-inline-start:auto;color:var(--pri)}.mrow span{flex:1}
+.tselrow .bkb{background:rgb(255 255 255/.12);color:#fff}
+.tselrow{display:flex;gap:8px}
+.upd{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);animation:fadein .2s}.upd>div{display:grid;justify-items:center;gap:10px;text-align:center}
+.upd .lg{width:64px;height:64px;border-radius:50%;margin-bottom:8px;background:radial-gradient(circle at 35% 30%,#ffb37a,#f3701e 70%);box-shadow:0 10px 30px rgb(243 112 30/.35)}.upd b{font-size:17px}.upd small{color:var(--mute);font-size:13px}.upd .spin{margin-top:6px}
+@keyframes fadein{from{opacity:0}}
+html,body,*{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}.tselrow .btn{flex:1}.tdelb{flex:none;width:56px;border:0;border-radius:20px;background:color-mix(in srgb,var(--bad) 22%,transparent);color:#ff8a7a;display:grid;place-items:center;cursor:pointer}.tdelb svg{width:22px;height:22px}.tdelb:active{transform:scale(.95)}
 #tgrid .tc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .lnk{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rvhero{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;margin-bottom:14px;background:radial-gradient(80% 120% at 100% 100%,color-mix(in srgb,var(--glow) 70%,transparent),transparent 70%),color-mix(in srgb,var(--beige) 30%,var(--card))}
@@ -600,6 +623,13 @@ function instUI(){const b=$('#instBar');if(!b)return;const hid=+LS.get('instHide
 async function doInstall(){if(!instEvt){openSettings();return}const e=instEvt;instEvt=null;e.prompt();try{const r=await e.userChoice;if(r&&r.outcome==='accepted')toast("Ilova o'rnatilmoqda",true)}catch(_){}instUI();if($('#sheet')&&!$('#sheet').hidden&&$('#wkUrl'))setBody(settingsHTML())}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
 addEventListener('appinstalled',()=>{instEvt=null;instUI();toast("Istizkor o'rnatildi — bosh ekrandan oching",true)});
+/* ---------- update on launch: if the server has a newer version, show a short «updating» screen and reload ---------- */
+async function checkUpdate(){if(C||!navigator.onLine||!/^https?:$/.test(location.protocol))return;
+ if(LS.get('updTried','')===APPV){LS.set('updTried','');setTimeout(()=>toast(`Yangilandi — versiya ${APPV}`,true),600)}
+ try{const r=await fetch('index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const APPV='([\d.-]+)'/),nv=m&&m[1];
+  if(!nv||nv===APPV||LS.get('updSeen','')===nv)return;LS.set('updSeen',nv);LS.set('updTried',nv);
+  const o=document.createElement('div');o.className='upd';o.innerHTML=`<div><span class="lg"></span><b>Yangi versiya yuklanmoqda…</b><small>${esc(APPV)} → ${esc(nv)}</small><span class="spin"></span></div>`;document.body.appendChild(o);
+  setTimeout(()=>location.reload(),1200)}catch(e){}}
 function regSW(){if(C||!('serviceWorker' in navigator))return;if(!(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))return;navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function useWorker(){if(C)return;AI=WK.url&&WK.code?workerAI(WK.url,WK.code):null;AIimg=!!AI;aiDone=true;brandGemini(!!AI);aiUI();if(AI)schedule()}
 function aiUI(){$$('.ai-only').forEach(e=>e.hidden=!AI);const n=$('#aiNone');n.hidden=!!AI;n.textContent=C?(aiDone?"Claude bu ko'rinishda ulanmagan. Ilovani claude.ai ichida oching.":'Claude ulanmoqda…'):"AI ulanmagan. Sozlamalar → «AI server» bo'limida serverni ulang.";$('#aiGo').disabled=!AI;aiChip()}
@@ -635,7 +665,7 @@ const isLearned=w=>(w.box||0)>=4;
 /* progress = average level (0–5) of the words, so every step up shows */
 const mastery=a=>a.length?Math.round(a.reduce((s,w)=>s+Math.min(5,w.box||0),0)/(a.length*5)*100):0;
 const hasEx=w=>Array.isArray(w.ex)&&w.ex.length>0;
-function topicNames(){const s=new Set();for(const o of S.items.values()){if(o.kind==='t')s.add(o.name);else if(o.kind==='w')s.add(o.topic||'Boshqa')}return[...s].sort((a,b)=>a.localeCompare(b,'uz'))}
+function topicNames(){const s=new Set();for(const o of S.items.values()){if(o.kind==='t')s.add(o.name);else if(o.kind==='w')s.add(o.topic||'Boshqa')}return[...s].sort((a,b)=>a.localeCompare(b,'uz',{numeric:true}))}
 function ensureTopic(n){n=String(n||'').trim()||'Boshqa';const id='t_'+hash(n.toLowerCase());if(!S.items.has(id))put({id,kind:'t',name:n,ts:Date.now()});return n}
 const findDup=(ar,except)=>{const n=normAr(ar);return n?words().find(w=>w.id!==except&&normAr(w.ar)===n):null};
 function newWord(ar,uz,topic,note,ex){return{id:'w_'+uid(),kind:'w',ar:String(ar).trim(),uz:String(uz).trim(),topic:ensureTopic(topic),note:note||'',ex:ex||[],box:0,due:0,ok:0,bad:0,seen:0,star:false,ts:Date.now()}}
@@ -667,7 +697,7 @@ function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 let SH={kind:null,ref:null};
 function setBody(html){const b=$('#sbody');b.innerHTML=html;b.classList.toggle('hasfoot',!!b.querySelector('.sfoot'));const h=b.querySelector(':scope > .shead'),H=$('#shhead');H.innerHTML='';if(h)H.appendChild(h)}
 function sheet(html,kind,ref){setBody(html);SH={kind,ref};const s=$('#sheet');const was=!s.hidden;s.hidden=false;if(!was){$('#sbody').scrollTop=0;$('#shtop').classList.remove('sc');document.body.style.overflow='hidden';$('.sheet').focus({preventScroll:true})}}
-function closeSheet(){if(SH.kind==='review'&&RV&&RV.ctrl)RV.ctrl.abort();$('#sheet').hidden=true;$('#sbody').innerHTML='';$('#shhead').innerHTML='';SH={kind:null,ref:null};if($('#sess').hidden)document.body.style.overflow=''}
+function closeSheet(){if(SH.kind==='pickbook'&&pickBook.res){const r=pickBook.res;pickBook.res=null;setTimeout(()=>r(null))}if(SH.kind==='review'&&RV&&RV.ctrl)RV.ctrl.abort();$('#sheet').hidden=true;$('#sbody').innerHTML='';$('#shhead').innerHTML='';SH={kind:null,ref:null};if($('#sess').hidden)document.body.style.overflow=''}
 (()=>{const sh=$('.sheet'),bg=$('#sheet'),body=$('#sbody');let y0=0,dy=0,t0=0,drag=false,cand=false;
  body.addEventListener('scroll',()=>$('#shtop').classList.toggle('sc',body.scrollTop>4),{passive:true});
  const okT=e=>!e.target.closest('input,textarea,select,canvas,.kbd,.chips.scroll,.seg');
@@ -704,7 +734,7 @@ function renderHome(){const ws=words(),due=ws.filter(isDue),learned=ws.filter(is
  if(ws.length)P.dataset.s='';
  const V=$('#rev');V.hidden=!ws.length;
  if(ws.length)V.innerHTML=`<span class="rg">${ringSVG(pc,'var(--pri)',5)}<b>${pc}%</b></span><span class="tx"><b>${due.length?`${due.length} ta takrorlash`:'Reja bajarildi'}</b><small>Bugun ${today}/${GOAL} javob</small></span>${due.length?`<button class="btn acc" data-act="quick"><svg><use href="#i-play"/></svg>Boshlash</button>`:''}`;
- $('#statsSec').hidden=$('#stats3').hidden=!ws.length;
+ $('#hTitle').hidden=$('#stats3').hidden=!ws.length;
  $('#stats3').innerHTML=[[pc,'var(--pri)','i-check',`${pc}%`,'O\'zlashtirish'],[today/GOAL*100,'#4b607f','i-card',`${today}/${GOAL}`,'Bugun'],[Math.min(sk,7)/7*100,'#b0825c','i-fire',`${sk} kun`,'Ketma-ket']].map(([p,c,i,v,l])=>`<div class="st" style="--c:${c}"><div class="rg">${ringSVG(p,c,5)}<span class="ic"><svg><use href="#${i}"/></svg></span></div><div><b>${v}</b><small>${l}</small></div></div>`).join('');
  const T=$('#tip2');T.hidden=!ws.length;
  if(ws.length)T.innerHTML=`<span class="k"><svg><use href="#i-spark"/></svg>Maslahat</span>`+(hard.length?`<p><b>${hard.length} ta so'z</b> sizga qiyin bo'lyapti. Ularni alohida <b>takrorlab</b> oling.</p><button class="btn sm soft" data-act="hardgo">Qiyinlarni mashq qilish</button>`
@@ -712,15 +742,39 @@ function renderHome(){const ws=words(),due=ws.filter(isDue),learned=ws.filter(is
   :learned?`<p>Siz <b>${learned} ta so'zni</b> yodladingiz. Har kuni ozgina — <b>katta natija</b>.</p>`
   :`<p>Kuniga <b>10 daqiqa</b> takrorlash so'zlarni <b>uzoq muddatli xotiraga</b> o'tkazadi.</p>`);
  const tn=topicNames();for(const t of[...tsel])if(!tn.includes(t))tsel.delete(t);if(tn.length<2&&tselMode){tselMode=false;tsel.clear()}
- $('#tselMode').textContent=tselMode?'Bekor':'Tanlash';$('#tselMode').classList.toggle('on',tselMode);$('#tselMode').hidden=tn.length<2;
+ $('#tselMode').textContent=tselMode?'Bekor':'Tanlash';$('#tselMode').classList.toggle('on',tselMode);$('#tselMode').hidden=tn.length<2;$('#tHead').hidden=!tn.length;
  const exn=exName(cfg.ex==='blank'?'choice':cfg.ex);
- $('#tgl').hidden=!tn.length||tselMode;$('#tgl').querySelector('span').textContent=`«${exn}» mashqini boshlaydi · mavzuni uzoq bosing — o'chirish, nomini o'zgartirish`;
+ $('#tgl').hidden=!tn.length||tselMode;$('#tgl').querySelector('span').textContent=`— «${exn}» mashqi · uzoq bosish — amallar`;
  const ring=(p,c)=>ringSVG(p,c,4);
- const card=t=>{const a=ws.filter(w=>(w.topic||'Boshqa')===t),l=a.filter(isLearned).length,d=a.filter(isDue).length,p=mastery(a),c=tcol(t);
-  return`<li class="tc ${tsel.has(t)?'sel':''}" data-t="${esc(t)}" style="--c:${c}"><button class="open" data-act="topen" aria-label="${esc(t)}: mashq sozlamalari"><span class="av">${ring(p,c)}<span class="tav">${esc([...t][0]||'?')}</span></span><span class="tx"><span class="nm">${esc(t)}</span><span class="mt">${a.length} ta so'z · <span class="pc">${p}%</span>${d?` · <span class="due">${d} takror</span>`:''}</span></span></button>${tselMode?'<span class="ck"><svg><use href="#i-check"/></svg></span>':`<button class="go" data-act="tgo" aria-label="${esc(t)}: ${exn} mashqini boshlash" ${a.length?'':'disabled'}><svg><use href="#i-play"/></svg></button>`}</li>`};
+ const card=(t,b)=>{const a=ws.filter(w=>(w.topic||'Boshqa')===t),d=a.filter(isDue).length,p=mastery(a),c=tcol(t),nm=b?shortT(t,b):t,av=(nm.match(/\d+/)||[])[0]||[...nm][0]||'?';
+  return`<li class="tc ${tsel.has(t)?'sel':''}" data-t="${esc(t)}" style="--c:${c}"><button class="open" data-act="topen" aria-label="${esc(t)}: mashq sozlamalari"><span class="av">${ring(p,c)}<span class="tav">${esc(av)}</span></span><span class="tx"><span class="nm">${esc(nm)}</span><span class="mt">${a.length} ta so'z · <span class="pc">${p}%</span>${d?` · <span class="due">${d} takror</span>`:''}</span></span></button>${tselMode?'<span class="ck"><svg><use href="#i-check"/></svg></span>':`<button class="go" data-act="tgo" aria-label="${esc(t)}: ${exn} mashqini boshlash" ${a.length?'':'disabled'}><svg><use href="#i-play"/></svg></button>`}</li>`};
+ const BK=new Map();for(const t of tn){const b=bookOf(t);if(b){if(!BK.has(b))BK.set(b,[]);BK.get(b).push(t)}}
+ const shut=new Set(LS.get('bkShut',[]));
+ const bcard=(b,ts)=>{const set=new Set(ts),a=ws.filter(w=>set.has(w.topic||'Boshqa')),d=a.filter(isDue).length,p=mastery(a),c=tcol(b),open=!shut.has(b),ns=ts.filter(t=>tsel.has(t)).length,st=ns===ts.length?'sel':ns?'part':'';
+  return`<li class="bk ${open?'open':''} ${tselMode?st:''}" data-b="${esc(b)}" style="--c:${c}"><div class="bkh"><button class="open" data-act="bktog" aria-expanded="${open}" aria-label="${esc(b)}: ${tselMode?'tanlash':open?'yopish':'ochish'}"><span class="av">${ring(p,c)}<span class="tav"><svg><use href="#i-book"/></svg></span></span><span class="tx"><span class="nm">${esc(b)}</span><span class="mt">${ts.length} dars · ${a.length} ta so'z · <span class="pc">${p}%</span>${d?` · <span class="due">${d} takror</span>`:''}</span></span><svg class="chev"><use href="#i-chev"/></svg></button>${tselMode?'<span class="ck"><svg><use href="#i-check"/></svg></span>':`<button class="go" data-act="bkgo" aria-label="${esc(b)}: ${exn} mashqini boshlash" ${a.length?'':'disabled'}><svg><use href="#i-play"/></svg></button>`}</div>${open?`<ul class="bkl">${ts.map(t=>card(t,b)).join('')}</ul>`:''}</li>`};
+ const loose=tn.filter(t=>!bookOf(t)),bnames=[...BK.keys()].sort((x,y)=>x.localeCompare(y,'uz',{numeric:true}));
  $('#tgrid').innerHTML=!ws.length&&!tn.length?'':(tn.length>1&&!tselMode?`<li class="tc all" style="--c:#f3701e"><button class="open" data-act="setupAll" aria-label="Barcha so'zlar: mashq sozlamalari"><span class="av">${ring(pc,'#f3701e')}<span class="tav"><svg><use href="#i-book"/></svg></span></span><span class="tx"><span class="nm">Barcha so'zlar</span><span class="mt">${ws.length} ta so'z · ${tn.length} mavzu</span></span></button><button class="go" data-act="allgo" aria-label="Barcha so'zlar: ${exn} mashqini boshlash"><svg><use href="#i-play"/></svg></button></li>`:'')
-  +tn.map(card).join('')+(tselMode?'':`<li><button class="tc addt" data-act="tnew"><span><svg><use href="#i-plus"/></svg></span>Yangi mavzu</button></li>`);
+  +bnames.map(b=>bcard(b,BK.get(b))).join('')+loose.map(t=>card(t)).join('')+(tselMode?'':`<li><button class="tc addt" data-act="tnew"><span><svg><use href="#i-plus"/></svg></span>Yangi mavzu</button></li>`);
+ /* suggest grouping lessons such as «3-kitob 24-dars», «3-kitob 25-dars» */
+ const sug=bookSuggest(loose),SG=$('#bkSug');SG.hidden=!sug.length||tselMode||LS.get('bkSugOff',0);
+ if(!SG.hidden)SG.innerHTML=`<span class="xi"><svg><use href="#i-folder"/></svg></span><span class="tx"><b>Darslarni kitobga yig'ish</b><small>${sug.map(([b,ts])=>`«${esc(b)}» — ${ts.length} dars`).join(' · ')}</small></span><button class="btn sm acc" data-act="bksug">Yig'ish</button><button class="x" data-act="bksugoff" aria-label="Kerak emas"><svg><use href="#i-x"/></svg></button>`;
  $('#tsel').hidden=!tselMode||!tsel.size;$('#tselGo').textContent=`${tsel.size} ta mavzuni mashq qilish`}
+/* ---------- books: topics grouped by a «book» field on the topic doc ---------- */
+const tdoc=t=>S.items.get('t_'+hash(String(t).toLowerCase()));
+const bookOf=t=>{const d=tdoc(t);return(d&&d.book)||''};
+function bookNames(){return[...new Set(topicNames().map(bookOf).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'uz',{numeric:true}))}
+function setBook(ts,b){b=String(b||'').trim();for(const t of ts){const d=tdoc(t)||{id:'t_'+hash(String(t).toLowerCase()),kind:'t',name:t,ts:Date.now()};if((d.book||'')!==b)put({...d,book:b})}}
+function shortT(t,b){const tl=t.toLowerCase(),bl=b.toLowerCase();if(tl.startsWith(bl)){const r=t.slice(b.length).replace(/^[\s·:,.\-–—/]+/,'');if(r)return r}return t}
+function bookSuggest(loose){const m=new Map();for(const t of loose){const x=t.match(/^\s*(\d+\s*-?\s*(?:kitob|qism|jild|bo'lim|kurs|daraja)|(?:kitob|qism|jild|kurs|daraja)\s*-?\s*\d+)\b/i);if(x){const b=x[1].replace(/\s+/g,' ').trim();if(!m.has(b))m.set(b,[]);m.get(b).push(t)}}
+ const ex=new Set(bookNames().map(b=>b.toLowerCase()));return[...m].filter(([b,ts])=>ts.length>=2||ex.has(b.toLowerCase()))}
+function toggleShut(b){const s=new Set(LS.get('bkShut',[]));s.has(b)?s.delete(b):s.add(b);LS.set('bkShut',[...s])}
+const bookTopics=b=>topicNames().filter(t=>bookOf(t)===b);
+async function pickBook(ts){const cur=ts.length===1?bookOf(ts[0]):'',bs=bookNames();
+ const v=await new Promise(res=>{pickBook.res=res;sheet(`${shead(ts.length===1?'Kitobga joylash':`${ts.length} ta mavzu — kitobga`)}<p class="mute" style="margin:0 4px 12px;font-size:13.5px;line-height:1.45">${ts.length===1?`«${esc(ts[0])}»`:'Tanlangan mavzular'} qaysi kitobda turadi?</p><div class="tmenu">${bs.map(b=>`<button class="mrow ${b===cur?'cur':''}" data-act="bkpick" data-v="${esc(b)}"><svg><use href="#i-book"/></svg><span>${esc(b)}<small>${bookTopics(b).length} dars</small></span>${b===cur?'<svg class="ok"><use href="#i-check"/></svg>':''}</button>`).join('')}<button class="mrow" data-act="bkpick" data-v="\u0001"><svg><use href="#i-plus"/></svg><span>Yangi kitob…</span></button>${ts.some(bookOf)?`<button class="mrow" data-act="bkpick" data-v=""><svg><use href="#i-x"/></svg><span>Kitobdan chiqarish</span></button>`:''}</div>`,'pickbook')});
+ if(v==null)return;let b=v;
+ if(b==='\u0001'){const g=bookSuggest(ts)[0];b=await askText('Kitob nomi',g?g[0]:'');if(!b)return}
+ setBook(ts,b);if(b){const s=new Set(LS.get('bkShut',[]));s.delete(b);LS.set('bkShut',[...s])}
+ tsel.clear();tselMode=false;toast(b?`${ts.length} ta mavzu «${b}» kitobida`:'Kitobdan chiqarildi',true);renderHome()}
 function quickGo(topics){setupTopic=topics.length===1?topics[0]:null;setupWords=null;cfg.topics=new Set(topics);cfg.st='all';let type=cfg.ex;const p=pool();
  if(type==='blank'&&!p.some(hasEx))type='choice';if(!p.length){toast("Bu mavzuda so'z yo'q");return}if(words().length<4&&type!=='card'&&type!=='type')type='card';start({type})}
 function pool(){if(setupWords){let a=setupWords.map(id=>S.items.get(id)).filter(Boolean);if(cfg.ex==='blank')a=a.filter(hasEx);return a}let a=words();if(cfg.topics.size)a=a.filter(w=>cfg.topics.has(w.topic||'Boshqa'));const f={all:()=>true,due:isDue,new:w=>!w.seen,hard:isHard,star:w=>!!w.star}[cfg.st];a=a.filter(f);if(cfg.ex==='blank')a=a.filter(hasEx);return a}
@@ -852,7 +906,7 @@ function qBlank(w){const e=shuffle(w.ex.filter(e=>blankify(e,w)))[0],b=blankify(
  <details><summary class="mute" style="cursor:pointer;font-size:13px">Tarjimasi</summary><p style="margin:.3em 0 0;font-size:14px">${esc(e.uz)}</p></details></div>${optsH(w,true)}</div></div>`;QF.innerHTML=chkBtn()}
 function qType(w,d){const toAr=d==='uz';
  QB.innerHTML=`<div class="qx tq"><h2 class="qtitle">${toAr?'Arabchasini yozing':"Tarjimasini yozing"}</h2>${wordBox(w,d).replace('class="qword"','class="qword cmp"')}
- <form id="tf" autocomplete="off"><div class="tin"><button type="button" class="icon on" data-kbd="kT" aria-label="Ilova klaviaturasi / telefon klaviaturasi" title="Klaviaturani almashtirish"><svg><use href="#i-kbd"/></svg></button><input type="text" id="tIn" ${toAr?'class="arin" lang="ar" dir="rtl"':'lang="uz" enterkeyhint="done"'} inputmode="none" placeholder="${toAr?'Arabcha yozing':'Javobingizni yozing'}" autofocus autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Javob"><button class="btn">Tekshirish</button></div></form></div>`;
+ <form id="tf" autocomplete="off"><div class="tin"><button type="button" class="icon on" data-kbd="kT" aria-label="Ilova klaviaturasi / telefon klaviaturasi" title="Klaviaturani almashtirish"><svg><use href="#i-kbd"/></svg></button><input type="text" id="tIn" ${toAr?'class="arin" lang="ar" dir="rtl"':'lang="uz" enterkeyhint="done"'} inputmode="none" placeholder="${toAr?'Arabcha yozing':'Javob'}" autofocus autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Javob"><button class="btn">Tekshirish</button></div></form></div>`;
  QF.innerHTML=toAr?`<div class="kbd" id="kT" data-for="tIn">${kbdHTML()}</div>`:`<div class="kbd lat" id="kT" data-for="tIn" data-lang="uz">${kbdHTML('uz')}</div>`;
  const inp=$('#tIn');inp.addEventListener('focus',()=>setTimeout(()=>inp.scrollIntoView({block:'center',behavior:'smooth'}),300));
  $('#tf').onsubmit=e=>{e.preventDefault();if(ses.cur.res!=null)return nextQ();const v=inp.value;if(!v.trim())return;const r=toAr?checkAr(v,w.ar):checkUz(v,w.uz);ses.cur.res=r>0;ses.cur.typed=v;inp.readOnly=true;inp.blur();
@@ -1035,7 +1089,7 @@ async function bulk(){const txt=$('#bulkIn').value,top=$('#bulkTop').value.trim(
 
 /* ---------- copy + Al-Qomus ---------- */
 const QOMUS='https://www.al-qomus.uz/';
-const APPV='2026.12.14-3';
+const APPV='2026.12.14-4';
 function copyText(t){const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:-99px;opacity:0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
  try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>fb())}catch(e){}return Promise.resolve(fb())}
 const qomusBtn=(ar,cls='')=>`<a class="${cls}" data-act="qomus" data-w="${esc(String(ar||'').replace(HAR,''))}" href="${QOMUS}" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>Al-Qomus</a>`;
@@ -1168,12 +1222,23 @@ document.addEventListener('click',async e=>{const t=e.target;
   case'imcrop':openCrop(+a.dataset.i);break;
   case'tgo':quickGo([tn]);break;
   case'allgo':quickGo([]);break;
+  case'bktog':{const b=a.closest('[data-b]').dataset.b;if(tselMode){const ts=bookTopics(b),all=ts.every(t=>tsel.has(t));ts.forEach(t=>all?tsel.delete(t):tsel.add(t))}else toggleShut(b);renderHome();break}
+  case'bkgo':quickGo(bookTopics(a.closest('[data-b]').dataset.b));break;
+  case'bkmenu':{const b=a.closest('[data-b]').dataset.b,ts=bookTopics(b),n=words().filter(w=>ts.includes(w.topic||'Boshqa')).length;sheet(`${shead(esc(b))}<div class="tmenu" data-b="${esc(b)}"><button class="mrow" data-act="bkset"><svg><use href="#i-card"/></svg><span>Mashq sozlamalari<small>${ts.length} dars · ${n} ta so'z</small></span></button><button class="mrow" data-act="bkren"><svg><use href="#i-edit"/></svg><span>Nomini o'zgartirish</span></button><button class="mrow" data-act="bkfree"><svg><use href="#i-folder"/></svg><span>Kitobni tarqatish<small>Darslar alohida mavzu bo'lib qoladi</small></span></button><button class="mrow bad" data-act="bkdel"><svg><use href="#i-trash"/></svg><span>Kitobni o'chirish<small>Barcha darslari bilan</small></span></button></div>`,'bkmenu');break}
+  case'bkset':{const b=a.closest('[data-b]').dataset.b;openSetup(null,bookTopics(b));break}
+  case'bkren':{const b=a.closest('[data-b]').dataset.b,nn=await askText('Kitob nomi',b);if(nn&&nn!==b){const ts=bookTopics(b);setBook(ts,nn);if(new Set(LS.get('bkShut',[])).has(b)){toggleShut(b);toggleShut(nn)}toast("Nomi o'zgardi",1)}break}
+  case'bkfree':{const b=a.closest('[data-b]').dataset.b;setBook(bookTopics(b),'');closeSheet();toast(`«${b}» tarqatildi`,1);break}
+  case'bkdel':{const b=a.closest('[data-b]').dataset.b;await deleteTopics(bookTopics(b));break}
+  case'bkpick':{const r=pickBook.res;pickBook.res=null;closeSheet();r&&r(a.dataset.v);break}
+  case'tbook':await pickBook([tn]);break;
+  case'bksug':{const sg=bookSuggest(topicNames().filter(t=>!bookOf(t)));for(const[b,ts]of sg)setBook(ts,b);toast(`${sg.length} ta kitob yaratildi`,true);break}
+  case'bksugoff':LS.set('bkSugOff',1);renderHome();break;
   case'topen':if(tselMode){tsel.has(tn)?tsel.delete(tn):tsel.add(tn);renderHome()}else openSetup(tn);break;
   case'hardgo':{const ws=words().filter(isHard);start({type:words().length>=4?'choice':'card',words:ws.slice(0,20)});break}
   case'tnew':{const n=await askText('Yangi mavzu','');if(n){if(topicNames().includes(n))toast('Bunday mavzu bor');else{ensureTopic(n);toast(`«${n}» yaratildi`,1)}}break}
-  case'tmenu':{const w=words().filter(x=>(x.topic||'Boshqa')===tn).length;sheet(`${shead(esc(tn))}<div class="tmenu" data-t="${esc(tn)}"><button class="mrow" data-act="twords"><svg><use href="#i-list"/></svg><span>So'zlarni ko'rish<small>${w} ta so'z</small></span></button><button class="mrow" data-act="tren"><svg><use href="#i-edit"/></svg><span>Nomini o'zgartirish</span></button><button class="mrow bad" data-act="tdel"><svg><use href="#i-trash"/></svg><span>Mavzuni o'chirish</span></button></div>`,'tmenu');break}
+  case'tmenu':{const w=words().filter(x=>(x.topic||'Boshqa')===tn).length;sheet(`${shead(esc(tn))}<div class="tmenu" data-t="${esc(tn)}"><button class="mrow" data-act="twords"><svg><use href="#i-list"/></svg><span>So'zlarni ko'rish<small>${w} ta so'z</small></span></button><button class="mrow" data-act="tren"><svg><use href="#i-edit"/></svg><span>Nomini o'zgartirish</span></button><button class="mrow" data-act="tbook"><svg><use href="#i-folder"/></svg><span>${bookOf(tn)?'Boshqa kitobga o\'tkazish':'Kitobga joylash'}${bookOf(tn)?`<small>Hozir: ${esc(bookOf(tn))}</small>`:''}</span></button><button class="mrow bad" data-act="tdel"><svg><use href="#i-trash"/></svg><span>Mavzuni o'chirish</span></button></div>`,'tmenu');break}
   case'twords':closeSheet();fTop=tn;$('#q').value='';go('lugat');renderList();break;
-  case'tren':{const nn=await askText("Mavzu nomi",tn);if(nn&&nn!==tn){ensureTopic(nn);words().filter(w=>(w.topic||'Boshqa')===tn).forEach(w=>put({...w,topic:nn}));if(hash(nn.toLowerCase())!==hash(tn.toLowerCase()))drop('t_'+hash(tn.toLowerCase()));toast('Nomi o\'zgardi',1)}break}
+  case'tren':{const nn=await askText("Mavzu nomi",tn);if(nn&&nn!==tn){const ob=bookOf(tn);ensureTopic(nn);if(ob)setBook([nn],ob);words().filter(w=>(w.topic||'Boshqa')===tn).forEach(w=>put({...w,topic:nn}));if(hash(nn.toLowerCase())!==hash(tn.toLowerCase()))drop('t_'+hash(tn.toLowerCase()));toast('Nomi o\'zgardi',1)}break}
   case'tdel':await deleteTopics([tn]);break;
  }});
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='harakat'){cfg.har=e.target.checked;LS.set('har',cfg.har);schedule()}else if(id==='sKsnd'){cfg.ksnd=e.target.checked;LS.set('ksnd',cfg.ksnd);if(cfg.ksnd){audio();setTimeout(()=>tick('a'),60)}setBody(settingsHTML())}else if(id==='sKvib'){cfg.kvib=e.target.checked;LS.set('kvib',cfg.kvib);if(cfg.kvib)try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}else if(id==='sKpop'){cfg.kpop=e.target.checked;LS.set('kpop',cfg.kpop)}});
@@ -1196,6 +1261,7 @@ $('#selAI').onclick=()=>{const ids=[...sel].filter(id=>S.items.has(id));if(!ids.
 $('#tselGo').onclick=()=>openSetup(null,[...tsel]);
 $('#tselMode').onclick=()=>{tselMode=!tselMode;tsel.clear();renderHome()};
 $('#tselDel').onclick=()=>deleteTopics([...tsel]);
+$('#tselBook').onclick=()=>{if(tsel.size)pickBook([...tsel])};
 /* delete one or several topics; their words go to «Boshqa» or are deleted too */
 async function deleteTopics(list){list=list.filter(Boolean);if(!list.length)return;
  const one=list.length===1,set=new Set(list),ws=words().filter(w=>set.has(w.topic||'Boshqa')),cnt=ws.length;
@@ -1210,7 +1276,7 @@ async function deleteTopics(list){list=list.filter(Boolean);if(!list.length)retu
  if(tselMode&&!tsel.size)tselMode=false;
  toast(r===2?(cnt?`${list.length} ta mavzu va ${cnt} ta so'z o'chirildi`:`${list.length} ta mavzu o'chirildi`):`${list.length} ta mavzu o'chirildi${cnt?`, so'zlar «Boshqa»da`:''}`,true);renderHome()}
 /* long-press a topic → its actions */
-(()=>{const g=$('#tgrid');g.addEventListener('contextmenu',e=>{const c=e.target.closest('.tc[data-t]');if(!c||tselMode)return;e.preventDefault();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+(()=>{const g=$('#tgrid');g.addEventListener('contextmenu',e=>{if(tselMode)return;const h=e.target.closest('.bkh');if(h){e.preventDefault();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}const b=document.createElement('button');b.dataset.act='bkmenu';b.hidden=true;h.appendChild(b);b.click();b.remove();return}const c=e.target.closest('.tc[data-t]');if(!c)return;e.preventDefault();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
  const b=document.createElement('button');b.dataset.act='tmenu';b.hidden=true;c.appendChild(b);b.click();b.remove()})})();
 function setAddMode(m){$$('#addSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#add-hand').hidden=m!=='hand';$('#add-ai').hidden=m!=='ai';$('#add-bulk').hidden=m!=='bulk';LS.set('addm',m)}
 setAddMode(LS.get('addm','hand'));
@@ -1239,7 +1305,7 @@ document.addEventListener('keydown',e=>{
  if(c&&c.t==='card'){if(e.key===' '&&!c.flipped){e.preventDefault();flip()}else if(c.flipped&&(e.key==='1'||e.key==='2')){commit(c.w,e.key==='2');ses.i++;next()}return}
  if(c&&c.opts&&c.res==null&&/^[1-4]$/.test(e.key)){const id=c.opts[+e.key-1];if(id)pickOpt(id);return}
  if(e.key==='Enter'&&c&&e.target.tagName!=='BUTTON'){e.preventDefault();if(c.res==null&&c.pick)check();else if(c.res!=null)nextQ()}});
-drawThumbs();route();renderAll();aiUI();setSync(C?'wait':'local');applyMode(cfg.mode);if(!C){useWorker();regSW();instUI()}
+drawThumbs();route();renderAll();aiUI();setSync(C?'wait':'local');applyMode(cfg.mode);if(!C){useWorker();regSW();instUI();checkUpdate()}
 }
 </script>
 </body>

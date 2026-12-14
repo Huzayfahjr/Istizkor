@@ -1,5 +1,5 @@
 // Istizkor — offline support. Bump VERSION when the list of shell files changes.
-const VERSION = 'istizkor-v2';
+const VERSION = 'istizkor-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -15,6 +15,7 @@ function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new E
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;            // AI server calls (POST) go straight to the network
+  if (req.cache === 'no-store') return;         // version checks always go to the network
   const url = new URL(req.url);
 
   // The page itself: fresh from the network when online, cached copy when offline or very slow

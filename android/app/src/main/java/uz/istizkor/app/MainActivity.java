@@ -75,6 +75,9 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(dark ? BG_DARK : BG_LIGHT);
         web = new WebView(this);
         web.setBackgroundColor(dark ? BG_DARK : BG_LIGHT);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
+        web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
         applyBarIcons();
