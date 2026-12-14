@@ -649,11 +649,29 @@ Return ONLY JSON: {"examples":[{"ar":"","uz":"","w":""}],"note":""}
 - "note": 1–2 short lines in Uzbek: root letters; for nouns the plural (with harakat) and gender; for verbs the present tense and masdar.`}
 async function genEx(id,label){const w=S.items.get(id);if(!w)return;const v=await aiJSON(exPrompt(w),{},label||`Claude «${w.uz}» uchun misol yozmoqda`);const ex=(Array.isArray(v.examples)?v.examples:[]).filter(e=>e&&e.ar&&e.uz).slice(0,4).map(e=>({ar:String(e.ar),uz:String(e.uz),w:String(e.w||'')}));const cur=S.items.get(id);if(!cur||!ex.length)return;put({...cur,ex,note:cur.note||String(v.note||'')})}
 const exQ=[];let exBusy=false;
-function queueEx(id){if(!AI)return;if(!exQ.includes(id))exQ.push(id);runEx()}
+function queueEx(id){if(!AI)return;if(!exQ.includes(id))exQ.push(id);clearTimeout(queueEx.t);queueEx.t=setTimeout(runEx,80)}
+/* examples for many new words: several words per request, so a long list does not use up the AI limit */
+const EXB=6;
+function exBatchPrompt(ws){return `You are an Arabic teacher for Uzbek speakers. For EACH word below write example sentences.
+Words: ${JSON.stringify(ws.map(w=>({id:w.id,ar:w.ar,uz:w.uz})))}
+Return ONLY JSON: {"items":[{"id":"","examples":[{"ar":"","uz":"","w":""}],"note":""}]}
+- For each word: 3 short natural Modern Standard Arabic sentences (4–9 words), easy to intermediate, using the word in its usual meaning, with FULL and grammatically correct harakat (i'rab included). ${SPELL}
+- "uz": accurate natural Uzbek translation in Latin script (use o' and g').
+- "w": the word exactly as it appears inside that sentence (same letters and harakat), so it can be blanked out.
+- "note": 1–2 short lines in Uzbek: root letters; for nouns the plural (with harakat) and gender; for verbs the present tense and masdar.
+- Keep "id" exactly as given. Include every word.`}
+function cleanEx(a){return(Array.isArray(a)?a:[]).filter(e=>e&&e.ar&&e.uz).slice(0,4).map(e=>({ar:String(e.ar),uz:String(e.uz),w:String(e.w||'')}))}
+async function genExBatch(ids,label){const ws=ids.map(id=>S.items.get(id)).filter(Boolean);if(!ws.length)return;
+ if(ws.length===1)return genEx(ws[0].id,label);
+ const v=await aiJSON(exBatchPrompt(ws),{},label);
+ for(const it of(v&&Array.isArray(v.items))?v.items:[]){const cur=S.items.get(String(it&&it.id));if(!cur||hasEx(cur))continue;const ex=cleanEx(it.examples);if(ex.length)put({...cur,ex,note:cur.note||String(it.note||'')})}}
 async function runEx(){if(exBusy)return;exBusy=true;let rl=0;
- while(exQ.length){const id=exQ[0];const w=S.items.get(id);
-  if(w&&!(w.ex&&w.ex.length)){try{await genEx(id,`Misollar · ${exQ.length} ta qoldi`)}catch(e){if(e&&e.code==='rate_limited'&&rl<3){rl++;await sleep(20000*rl);continue}if(e&&e.code==='not_granted'){exQ.length=0;toast(aiErr(e));break}}}
-  exQ.shift();schedule()}
+ while(exQ.length){while(exQ.length&&(()=>{const w=S.items.get(exQ[0]);return!w||hasEx(w)})())exQ.shift();if(!exQ.length)break;
+  const ids=[];for(const id of exQ){const w=S.items.get(id);if(w&&!hasEx(w))ids.push(id);if(ids.length>=EXB)break}
+  try{await genExBatch(ids,`Misollar · ${exQ.length} ta so'z qoldi`);rl=0}
+  catch(e){if(e&&e.code==='rate_limited'){if(rl<2){rl++;await sleep(30000*rl);continue}exQ.length=0;toast("AI limiti tugadi — misollarni keyinroq so'z oynasidan yozdirasiz");break}
+   if(e&&(e.code==='not_granted'||e.code==='bad_code'||e.code==='none')){exQ.length=0;toast(aiErr(e));break}}
+  for(const id of ids){const i=exQ.indexOf(id);if(i>=0)exQ.splice(i,1)}schedule()}
  exBusy=false}
 
 /* ---------- data helpers ---------- */
@@ -1089,7 +1107,7 @@ async function bulk(){const txt=$('#bulkIn').value,top=$('#bulkTop').value.trim(
 
 /* ---------- copy + Al-Qomus ---------- */
 const QOMUS='https://www.al-qomus.uz/';
-const APPV='2026.12.14-4';
+const APPV='2026.12.14-5';
 function copyText(t){const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:-99px;opacity:0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
  try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>fb())}catch(e){}return Promise.resolve(fb())}
 const qomusBtn=(ar,cls='')=>`<a class="${cls}" data-act="qomus" data-w="${esc(String(ar||'').replace(HAR,''))}" href="${QOMUS}" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>Al-Qomus</a>`;
