@@ -1,13 +1,14 @@
 // Istizkor — offline support. Bump VERSION when the list of shell files changes.
-const VERSION = 'istizkor-v3';
+const VERSION = 'istizkor-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+const YODLA = new URL('./yodla/', self.location).pathname;
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('istizkor-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)); }
@@ -17,6 +18,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;            // AI server calls (POST) go straight to the network
   if (req.cache === 'no-store') return;         // version checks always go to the network
   const url = new URL(req.url);
+  if (url.pathname.startsWith(YODLA)) return;   // Yodla has its own service worker and cache
 
   // The page itself: fresh from the network when online, cached copy when offline or very slow
   if (req.mode === 'navigate' && url.origin === location.origin) {

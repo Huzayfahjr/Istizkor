@@ -30,6 +30,10 @@ GitHub Pages'da (yoki oddiy brauzerda) ilova shunday ishlaydi:
 
 Boshqa qurilmaga ko'chirish uchun Lug'at → Zaxira nusxa orqali so'zlarni nusxalab, u yerda import qiling.
 
+## Yodla English
+
+Shu repodagi [yodla/](yodla/) papkasida inglizcha so'zlar uchun alohida ilova turadi.
+
 ## Texnik
 
 - Bitta HTML fayl, kutubxonalarsiz; shriftlar: Inter va Noto Naskh Arabic (Google Fonts).
