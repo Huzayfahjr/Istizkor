@@ -32,7 +32,7 @@ Boshqa qurilmaga ko'chirish uchun Lug'at → Zaxira nusxa orqali so'zlarni nusxa
 
 ## Yodla English
 
-Shu repodagi [yodla/](yodla/) papkasida inglizcha so'zlar uchun alohida ilova turadi.
+Inglizcha so'zlar uchun alohida ilova: https://github.com/Huzayfahjr/Yodla
 
 ## Texnik
 
